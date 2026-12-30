@@ -13,7 +13,7 @@ Open `http://localhost:3000`.
 
 ## Contact form
 
-The form uses [Web3Forms](https://docs.web3forms.com/getting-started/api-reference). Create an access key for `briskfold@gmail.com`, copy `.env.example` to `.env.local`, and set `NEXT_PUBLIC_WEB3FORMS_KEY` there. Rebuild after setting the key because Next.js embeds public environment variables at build time.
+The form uses [Web3Forms](https://docs.web3forms.com/getting-started/api-reference). Its public access key is set in `.env.production` for deployment builds. For local development, copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_WEB3FORMS_KEY` there. Next.js embeds this public variable in the browser bundle at build time. The key must belong to `briskfold@gmail.com` for submissions to reach that inbox.
 
 Without a key, the form says email sending is unavailable and offers WhatsApp and email. Form submissions have not been verified against a live Web3Forms key.
 
