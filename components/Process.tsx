@@ -3,27 +3,27 @@ import styles from "./Process.module.css";
 const steps = [
   {
     title: "Discover",
-    description: "We talk about your business, your customers and the problem you want solved. Together we agree what will be built, what won't, the price and the timeline, and put it in writing.",
-    detailLabel: "You provide:",
-    detail: "goals, examples you like, existing content.",
+    description: "We learn what your business needs, then agree the written scope, price and estimated timeline.",
+    detailLabel: "You get:",
+    detail: "a written project scope.",
   },
   {
     title: "Design",
-    description: "We plan the pages or screens and show you the design before building. You get 3 free rounds of design revisions, so changes happen while they are still easy to make.",
+    description: "We plan the pages or screens and show you a design preview. Three free rounds of design revisions are included.",
     detailLabel: "You get:",
-    detail: "page plan and design preview.",
+    detail: "a page plan and approved design.",
   },
   {
     title: "Build",
-    description: "We develop the approved design and share a working link as it progresses. We test on different screen sizes and check links, forms and key actions.",
+    description: "We build the approved design, share working previews and test links, forms and key actions across screen sizes.",
     detailLabel: "You get:",
     detail: "progress updates and a test version.",
   },
   {
     title: "Launch and support",
-    description: "Once you approve, we publish the project and check it on the live address. We hand over the agreed files and access, and explain how updates and support work. Every project includes 7 days of free support after launch for fixing problems in the work we delivered.",
+    description: "After approval, we publish and check the live project, then hand over the agreed files and access. Seven days of fixes for our delivered work are included.",
     detailLabel: "You get:",
-    detail: "live project, handover notes, agreed support.",
+    detail: "a live project, handover notes and support options.",
   },
 ] as const;
 
@@ -39,7 +39,7 @@ export default function Process() {
             {steps.map((step, index) => (
               <li key={step.title} className={styles.step}>
                 <div className={styles.stepHeading}>
-                  <span className={styles.number} aria-hidden="true">{index + 1}.</span>
+                  <span className={styles.number} aria-hidden="true">0{index + 1}</span>
                   <h3>{step.title}</h3>
                 </div>
                 <div className={styles.stepContent}>
@@ -49,7 +49,7 @@ export default function Process() {
               </li>
             ))}
           </ol>
-          <p className={styles.note}>A revision round is one combined list of changes to the agreed design. New features or pages are quoted separately. Free support does not include new features or problems caused by changes made by others.</p>
+          <p className={styles.note}>A revision round is one combined list of changes to the agreed design. New features or pages are quoted separately. The seven days of included fixes cover problems in work we delivered, not new features or changes made by others. Ongoing support is agreed separately.</p>
         </div>
       </div>
     </section>

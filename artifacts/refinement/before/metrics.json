@@ -1,0 +1,666 @@
+[
+  {
+    "viewport": "360x800",
+    "pageHeight": 13657,
+    "overflowX": 0,
+    "h1": "Websites and software that do real work for your business.",
+    "sections": [
+      {
+        "id": "top",
+        "top": 68,
+        "height": 455
+      },
+      {
+        "id": "work",
+        "top": 915,
+        "height": 3418
+      },
+      {
+        "id": "services",
+        "top": 4333,
+        "height": 2298
+      },
+      {
+        "id": "process",
+        "top": 6631,
+        "height": 1879
+      },
+      {
+        "id": "about",
+        "top": 8510,
+        "height": 1758
+      },
+      {
+        "id": "faq",
+        "top": 10268,
+        "height": 1741
+      },
+      {
+        "id": "contact",
+        "top": 12009,
+        "height": 1434
+      }
+    ],
+    "images": [],
+    "headings": [
+      {
+        "tag": "H1",
+        "text": "Websites and software that do real work for your business.",
+        "size": "37.8px"
+      },
+      {
+        "tag": "H2",
+        "text": "Selected work",
+        "size": "52px"
+      },
+      {
+        "tag": "H2",
+        "text": "Services",
+        "size": "52px"
+      },
+      {
+        "tag": "H2",
+        "text": "How we work together",
+        "size": "52px"
+      },
+      {
+        "tag": "H2",
+        "text": "About Briskfold",
+        "size": "52px"
+      },
+      {
+        "tag": "H2",
+        "text": "Questions before we start",
+        "size": "52px"
+      },
+      {
+        "tag": "H2",
+        "text": "Contact",
+        "size": "52px"
+      }
+    ],
+    "consoleErrors": [],
+    "failedRequests": []
+  },
+  {
+    "viewport": "390x844",
+    "pageHeight": 13455,
+    "overflowX": 0,
+    "h1": "Websites and software that do real work for your business.",
+    "sections": [
+      {
+        "id": "top",
+        "top": 68,
+        "height": 468
+      },
+      {
+        "id": "work",
+        "top": 958,
+        "height": 3394
+      },
+      {
+        "id": "services",
+        "top": 4353,
+        "height": 2222
+      },
+      {
+        "id": "process",
+        "top": 6575,
+        "height": 1783
+      },
+      {
+        "id": "about",
+        "top": 8357,
+        "height": 1758
+      },
+      {
+        "id": "faq",
+        "top": 10116,
+        "height": 1691
+      },
+      {
+        "id": "contact",
+        "top": 11806,
+        "height": 1434
+      }
+    ],
+    "images": [],
+    "headings": [
+      {
+        "tag": "H1",
+        "text": "Websites and software that do real work for your business.",
+        "size": "40.95px"
+      },
+      {
+        "tag": "H2",
+        "text": "Selected work",
+        "size": "52px"
+      },
+      {
+        "tag": "H2",
+        "text": "Services",
+        "size": "52px"
+      },
+      {
+        "tag": "H2",
+        "text": "How we work together",
+        "size": "52px"
+      },
+      {
+        "tag": "H2",
+        "text": "About Briskfold",
+        "size": "52px"
+      },
+      {
+        "tag": "H2",
+        "text": "Questions before we start",
+        "size": "52px"
+      },
+      {
+        "tag": "H2",
+        "text": "Contact",
+        "size": "52px"
+      }
+    ],
+    "consoleErrors": [],
+    "failedRequests": []
+  },
+  {
+    "viewport": "430x932",
+    "pageHeight": 13303,
+    "overflowX": 0,
+    "h1": "Websites and software that do real work for your business.",
+    "sections": [
+      {
+        "id": "top",
+        "top": 68,
+        "height": 456
+      },
+      {
+        "id": "work",
+        "top": 986,
+        "height": 3391
+      },
+      {
+        "id": "services",
+        "top": 4378,
+        "height": 2224
+      },
+      {
+        "id": "process",
+        "top": 6602,
+        "height": 1805
+      },
+      {
+        "id": "about",
+        "top": 8407,
+        "height": 1575
+      },
+      {
+        "id": "faq",
+        "top": 9982,
+        "height": 1672
+      },
+      {
+        "id": "contact",
+        "top": 11654,
+        "height": 1434
+      }
+    ],
+    "images": [],
+    "headings": [
+      {
+        "tag": "H1",
+        "text": "Websites and software that do real work for your business.",
+        "size": "45.15px"
+      },
+      {
+        "tag": "H2",
+        "text": "Selected work",
+        "size": "52px"
+      },
+      {
+        "tag": "H2",
+        "text": "Services",
+        "size": "52px"
+      },
+      {
+        "tag": "H2",
+        "text": "How we work together",
+        "size": "52px"
+      },
+      {
+        "tag": "H2",
+        "text": "About Briskfold",
+        "size": "52px"
+      },
+      {
+        "tag": "H2",
+        "text": "Questions before we start",
+        "size": "52px"
+      },
+      {
+        "tag": "H2",
+        "text": "Contact",
+        "size": "52px"
+      }
+    ],
+    "consoleErrors": [],
+    "failedRequests": []
+  },
+  {
+    "viewport": "768x1024",
+    "pageHeight": 11711,
+    "overflowX": 0,
+    "h1": "Websites and software that do real work for your business.",
+    "sections": [
+      {
+        "id": "top",
+        "top": 80,
+        "height": 944
+      },
+      {
+        "id": "work",
+        "top": 1377,
+        "height": 2543
+      },
+      {
+        "id": "services",
+        "top": 3920,
+        "height": 1891
+      },
+      {
+        "id": "process",
+        "top": 5811,
+        "height": 1797
+      },
+      {
+        "id": "about",
+        "top": 7609,
+        "height": 1419
+      },
+      {
+        "id": "faq",
+        "top": 9028,
+        "height": 1607
+      },
+      {
+        "id": "contact",
+        "top": 10635,
+        "height": 952
+      }
+    ],
+    "images": [],
+    "headings": [
+      {
+        "tag": "H1",
+        "text": "Websites and software that do real work for your business.",
+        "size": "64px"
+      },
+      {
+        "tag": "H2",
+        "text": "Selected work",
+        "size": "56px"
+      },
+      {
+        "tag": "H2",
+        "text": "Services",
+        "size": "56px"
+      },
+      {
+        "tag": "H2",
+        "text": "How we work together",
+        "size": "56px"
+      },
+      {
+        "tag": "H2",
+        "text": "About Briskfold",
+        "size": "56px"
+      },
+      {
+        "tag": "H2",
+        "text": "Questions before we start",
+        "size": "56px"
+      },
+      {
+        "tag": "H2",
+        "text": "Contact",
+        "size": "56px"
+      }
+    ],
+    "consoleErrors": [],
+    "failedRequests": []
+  },
+  {
+    "viewport": "1024x768",
+    "pageHeight": 10813,
+    "overflowX": 0,
+    "h1": "Websites and software that do real work for your business.",
+    "sections": [
+      {
+        "id": "top",
+        "top": 80,
+        "height": 688
+      },
+      {
+        "id": "work",
+        "top": 1239,
+        "height": 2443
+      },
+      {
+        "id": "services",
+        "top": 3682,
+        "height": 1622
+      },
+      {
+        "id": "process",
+        "top": 5305,
+        "height": 1456
+      },
+      {
+        "id": "about",
+        "top": 6761,
+        "height": 1368
+      },
+      {
+        "id": "faq",
+        "top": 8129,
+        "height": 1615
+      },
+      {
+        "id": "contact",
+        "top": 9744,
+        "height": 945
+      }
+    ],
+    "images": [],
+    "headings": [
+      {
+        "tag": "H1",
+        "text": "Websites and software that do real work for your business.",
+        "size": "64px"
+      },
+      {
+        "tag": "H2",
+        "text": "Selected work",
+        "size": "71.68px"
+      },
+      {
+        "tag": "H2",
+        "text": "Services",
+        "size": "71.68px"
+      },
+      {
+        "tag": "H2",
+        "text": "How we work together",
+        "size": "56px"
+      },
+      {
+        "tag": "H2",
+        "text": "About Briskfold",
+        "size": "71.68px"
+      },
+      {
+        "tag": "H2",
+        "text": "Questions before we start",
+        "size": "56px"
+      },
+      {
+        "tag": "H2",
+        "text": "Contact",
+        "size": "71.68px"
+      }
+    ],
+    "consoleErrors": [],
+    "failedRequests": []
+  },
+  {
+    "viewport": "1366x650",
+    "pageHeight": 11178,
+    "overflowX": 0,
+    "h1": "Websites and software that do real work for your business.",
+    "sections": [
+      {
+        "id": "top",
+        "top": 80,
+        "height": 570
+      },
+      {
+        "id": "work",
+        "top": 650,
+        "height": 2853
+      },
+      {
+        "id": "services",
+        "top": 3503,
+        "height": 1817
+      },
+      {
+        "id": "process",
+        "top": 5320,
+        "height": 1520
+      },
+      {
+        "id": "about",
+        "top": 6840,
+        "height": 1483
+      },
+      {
+        "id": "faq",
+        "top": 8323,
+        "height": 1709
+      },
+      {
+        "id": "contact",
+        "top": 10032,
+        "height": 1022
+      }
+    ],
+    "images": [],
+    "headings": [
+      {
+        "tag": "H1",
+        "text": "Websites and software that do real work for your business.",
+        "size": "65px"
+      },
+      {
+        "tag": "H2",
+        "text": "Selected work",
+        "size": "95.62px"
+      },
+      {
+        "tag": "H2",
+        "text": "Services",
+        "size": "95.62px"
+      },
+      {
+        "tag": "H2",
+        "text": "How we work together",
+        "size": "73.764px"
+      },
+      {
+        "tag": "H2",
+        "text": "About Briskfold",
+        "size": "95.62px"
+      },
+      {
+        "tag": "H2",
+        "text": "Questions before we start",
+        "size": "73.764px"
+      },
+      {
+        "tag": "H2",
+        "text": "Contact",
+        "size": "95.62px"
+      }
+    ],
+    "consoleErrors": [],
+    "failedRequests": []
+  },
+  {
+    "viewport": "1440x900",
+    "pageHeight": 11571,
+    "overflowX": 0,
+    "h1": "Websites and software that do real work for your business.",
+    "sections": [
+      {
+        "id": "top",
+        "top": 80,
+        "height": 820
+      },
+      {
+        "id": "work",
+        "top": 900,
+        "height": 2891
+      },
+      {
+        "id": "services",
+        "top": 3791,
+        "height": 1853
+      },
+      {
+        "id": "process",
+        "top": 5644,
+        "height": 1536
+      },
+      {
+        "id": "about",
+        "top": 7180,
+        "height": 1510
+      },
+      {
+        "id": "faq",
+        "top": 8689,
+        "height": 1725
+      },
+      {
+        "id": "contact",
+        "top": 10414,
+        "height": 1033
+      }
+    ],
+    "images": [],
+    "headings": [
+      {
+        "tag": "H1",
+        "text": "Websites and software that do real work for your business.",
+        "size": "72px"
+      },
+      {
+        "tag": "H2",
+        "text": "Selected work",
+        "size": "100.8px"
+      },
+      {
+        "tag": "H2",
+        "text": "Services",
+        "size": "100.8px"
+      },
+      {
+        "tag": "H2",
+        "text": "How we work together",
+        "size": "77.76px"
+      },
+      {
+        "tag": "H2",
+        "text": "About Briskfold",
+        "size": "100.8px"
+      },
+      {
+        "tag": "H2",
+        "text": "Questions before we start",
+        "size": "77.76px"
+      },
+      {
+        "tag": "H2",
+        "text": "Contact",
+        "size": "100.8px"
+      }
+    ],
+    "consoleErrors": [],
+    "failedRequests": []
+  },
+  {
+    "viewport": "1920x1080",
+    "pageHeight": 11999,
+    "overflowX": 0,
+    "h1": "Websites and software that do real work for your business.",
+    "sections": [
+      {
+        "id": "top",
+        "top": 80,
+        "height": 1000
+      },
+      {
+        "id": "work",
+        "top": 1080,
+        "height": 2932
+      },
+      {
+        "id": "services",
+        "top": 4012,
+        "height": 1871
+      },
+      {
+        "id": "process",
+        "top": 5883,
+        "height": 1581
+      },
+      {
+        "id": "about",
+        "top": 7464,
+        "height": 1554
+      },
+      {
+        "id": "faq",
+        "top": 9018,
+        "height": 1746
+      },
+      {
+        "id": "contact",
+        "top": 10763,
+        "height": 1112
+      }
+    ],
+    "images": [],
+    "headings": [
+      {
+        "tag": "H1",
+        "text": "Websites and software that do real work for your business.",
+        "size": "96px"
+      },
+      {
+        "tag": "H2",
+        "text": "Selected work",
+        "size": "104px"
+      },
+      {
+        "tag": "H2",
+        "text": "Services",
+        "size": "104px"
+      },
+      {
+        "tag": "H2",
+        "text": "How we work together",
+        "size": "92.8px"
+      },
+      {
+        "tag": "H2",
+        "text": "About Briskfold",
+        "size": "104px"
+      },
+      {
+        "tag": "H2",
+        "text": "Questions before we start",
+        "size": "92.8px"
+      },
+      {
+        "tag": "H2",
+        "text": "Contact",
+        "size": "104px"
+      }
+    ],
+    "consoleErrors": [],
+    "failedRequests": []
+  }
+]

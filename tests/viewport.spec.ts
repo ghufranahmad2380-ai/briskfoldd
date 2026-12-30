@@ -4,7 +4,7 @@ for (const width of [360, 768, 1440]) {
   test(`${width}px hero stays within viewport`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
-    await expect(page.getByRole("heading", { name: "Websites and software that do real work for your business." })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Websites worth visiting. Software worth using." })).toBeVisible();
     await expect(page.getByRole("link", { name: "Start a project" })).toBeVisible();
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(overflow).toBeLessThanOrEqual(0);
@@ -30,14 +30,14 @@ for (const width of [360, 768, 1440]) {
 test("reduced motion keeps copy visible", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Websites and software that do real work for your business." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Websites worth visiting. Software worth using." })).toBeVisible();
 });
 
 test("copy remains visible when JavaScript is disabled", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 360, height: 900 } });
   const page = await context.newPage();
   await page.goto("http://localhost:3000/");
-  await expect(page.getByRole("heading", { name: "Websites and software that do real work for your business." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Websites worth visiting. Software worth using." })).toBeVisible();
   await expect(page.getByRole("link", { name: "Start a project" })).toBeVisible();
   await context.close();
 });

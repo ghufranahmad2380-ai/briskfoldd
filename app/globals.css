@@ -1,9 +1,15 @@
 @import "tailwindcss";
 
 @theme {
-  --color-deep: #0F1C38;
-  --color-ivory: #EFEEE8;
-  --color-gold: #FA932C;
+  --color-deep: #101E35;
+  --color-ivory: #F8F5EF;
+  --color-warm-paper: #F5EDDF;
+  --color-gold: #E87932;
+  --color-teal: #28736F;
+  --color-teal-light: #B8D8D2;
+  --color-error: #8D2B1F;
+  --color-success-surface: #EDF2EB;
+  --color-paper-shadow: #E8E0D2;
   --color-paper: #F5E7D4;
   --font-display: var(--font-bodoni), Georgia, serif;
   --font-sans: var(--font-manrope), Arial, sans-serif;
@@ -11,17 +17,18 @@
 
 :root { color-scheme: light; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--color-paper); font-family: var(--font-sans); }
+body { margin: 0; background: var(--color-warm-paper); font-family: var(--font-sans); }
 * { box-sizing: border-box; }
 a, button { -webkit-tap-highlight-color: transparent; }
 button { cursor: pointer; }
+.skip-link { position: absolute; z-index: 50; top: 8px; left: 8px; padding: 10px 14px; background: var(--color-deep); color: var(--color-ivory); font-size: .875rem; font-weight: 700; transform: translateY(-150%); }
+.skip-link:focus { transform: none; outline: 2px solid var(--color-gold); outline-offset: 2px; }
 
 .hero-shell { display: flex; flex-direction: column; }
 .hero-content { flex: none; }
 .site-header { position: relative; z-index: 30; }
 .hero-title { font-weight: 400; font-size: min(5vw, 10vh, 6rem); line-height: 1.02; letter-spacing: -0.02em; }
 .headline-line { display: block; }
-.we-word > span + span { margin-left: -0.045em; }
 .hero-art { position: absolute; inset: 80px 0 0; z-index: -1; display: flex; align-items: stretch; justify-content: flex-end; }
 .hero-art picture { display: flex; justify-content: flex-end; width: 100%; height: 100%; }
 .hero-art-image {
@@ -67,7 +74,7 @@ button { cursor: pointer; }
   .site-header { height: 68px; padding-inline: 24px; }
   .hero-content { height: auto; justify-content: flex-start; padding: 32px 24px 0; }
   .hero-title { font-size: clamp(2.25rem, 10.5vw, 3.5rem); line-height: 1.04; text-wrap: balance; }
-  .hero-copy > .hero-reveal:first-of-type { margin-top: 24px; }
+  .hero-copy > .hero-rule { margin-top: 24px; }
   .hero-copy > p.hero-reveal { margin-top: 16px; font-size: 1.125rem; }
   .hero-copy > div.hero-reveal:last-child { width: 100%; margin-top: 24px; flex-direction: column; align-items: stretch; gap: 8px; }
   .primary-button { width: 100%; height: 52px; min-height: 52px; }

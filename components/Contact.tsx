@@ -2,9 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import styles from "./Contact.module.css";
-
-const emailAddress = "briskfold@gmail.com";
-const whatsappContactUrl = "https://wa.me/966581420556?text=Hello%20Briskfold%2C%20I%20would%20like%20to%20discuss%20a%20project.";
+import { emailAddress, whatsappContactUrl } from "./contactDetails";
 const web3FormsKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY?.trim() ?? "";
 
 type Values = {
@@ -120,11 +118,12 @@ export default function Contact() {
   const showFollowUp = status === "success" || status === "error" || status === "unavailable";
 
   return (
-    <>
       <section id="contact" className={styles.section} aria-labelledby="contact-title">
         <div className={styles.inner}>
           <div className={styles.intro}>
             <h2 id="contact-title">Contact</h2>
+            <p className={styles.invitation}>Tell me about your project.</p>
+            <p className={styles.explanation}>Share a few details and I&apos;ll reply so we can discuss scope and next steps.</p>
             <div className={styles.contactLinks}>
               <div><span>WhatsApp</span><a href={whatsappContactUrl} target="_blank" rel="noopener noreferrer">+966 58 142 0556</a></div>
               <div><span>Email</span><a href={`mailto:${emailAddress}`}>{emailAddress}</a></div>
@@ -133,7 +132,7 @@ export default function Contact() {
 
           <form className={styles.form} onSubmit={handleSubmit} noValidate>
             <fieldset disabled={status === "sending" || status === "success"}>
-              <legend className={styles.formTitle}>Tell us about your project</legend>
+              <legend className={styles.formTitle}>Project enquiry</legend>
               <div className={styles.fields}>
                 <div className={styles.field}>
                   <label htmlFor="contact-name">Name <span aria-hidden="true">*</span></label>
@@ -189,15 +188,5 @@ export default function Contact() {
           </form>
         </div>
       </section>
-      <footer className={styles.footer}>
-        <div className={styles.footerInner}>
-          <span className={styles.footerWordmark}>Briskfold</span>
-          <div className={styles.footerLinks}>
-            <a href={whatsappContactUrl} target="_blank" rel="noopener noreferrer">WhatsApp: +966 58 142 0556</a>
-            <a href={`mailto:${emailAddress}`}>Email: {emailAddress}</a>
-          </div>
-        </div>
-      </footer>
-    </>
   );
 }

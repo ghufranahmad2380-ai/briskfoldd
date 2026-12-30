@@ -1,0 +1,362 @@
+[
+  {
+    "viewport": "360x800",
+    "pageHeight": 11023,
+    "overflowX": 0,
+    "sections": [
+      {
+        "id": "top",
+        "top": 0,
+        "height": 894
+      },
+      {
+        "id": "work",
+        "top": 894,
+        "height": 3783
+      },
+      {
+        "id": "services",
+        "top": 4678,
+        "height": 882
+      },
+      {
+        "id": "process",
+        "top": 5560,
+        "height": 1488
+      },
+      {
+        "id": "about",
+        "top": 7047,
+        "height": 1110
+      },
+      {
+        "id": "faq",
+        "top": 8158,
+        "height": 1154
+      },
+      {
+        "id": "contact",
+        "top": 9311,
+        "height": 1492
+      }
+    ],
+    "brokenImages": 0,
+    "consoleErrors": [],
+    "failedRequests": []
+  },
+  {
+    "viewport": "390x844",
+    "pageHeight": 10800,
+    "overflowX": 0,
+    "sections": [
+      {
+        "id": "top",
+        "top": 0,
+        "height": 934
+      },
+      {
+        "id": "work",
+        "top": 934,
+        "height": 3726
+      },
+      {
+        "id": "services",
+        "top": 4660,
+        "height": 866
+      },
+      {
+        "id": "process",
+        "top": 5525,
+        "height": 1453
+      },
+      {
+        "id": "about",
+        "top": 6978,
+        "height": 1008
+      },
+      {
+        "id": "faq",
+        "top": 7987,
+        "height": 1123
+      },
+      {
+        "id": "contact",
+        "top": 9109,
+        "height": 1470
+      }
+    ],
+    "brokenImages": 0,
+    "consoleErrors": [],
+    "failedRequests": []
+  },
+  {
+    "viewport": "430x932",
+    "pageHeight": 10801,
+    "overflowX": 0,
+    "sections": [
+      {
+        "id": "top",
+        "top": 0,
+        "height": 958
+      },
+      {
+        "id": "work",
+        "top": 958,
+        "height": 3770
+      },
+      {
+        "id": "services",
+        "top": 4728,
+        "height": 855
+      },
+      {
+        "id": "process",
+        "top": 5583,
+        "height": 1454
+      },
+      {
+        "id": "about",
+        "top": 7037,
+        "height": 1011
+      },
+      {
+        "id": "faq",
+        "top": 8048,
+        "height": 1059
+      },
+      {
+        "id": "contact",
+        "top": 9107,
+        "height": 1475
+      }
+    ],
+    "brokenImages": 0,
+    "consoleErrors": [],
+    "failedRequests": []
+  },
+  {
+    "viewport": "768x1024",
+    "pageHeight": 9111,
+    "overflowX": 0,
+    "sections": [
+      {
+        "id": "top",
+        "top": 0,
+        "height": 1377
+      },
+      {
+        "id": "work",
+        "top": 1377,
+        "height": 2838
+      },
+      {
+        "id": "services",
+        "top": 4215,
+        "height": 908
+      },
+      {
+        "id": "process",
+        "top": 5123,
+        "height": 1273
+      },
+      {
+        "id": "about",
+        "top": 6395,
+        "height": 757
+      },
+      {
+        "id": "faq",
+        "top": 7152,
+        "height": 964
+      },
+      {
+        "id": "contact",
+        "top": 8117,
+        "height": 886
+      }
+    ],
+    "brokenImages": 0,
+    "consoleErrors": [],
+    "failedRequests": []
+  },
+  {
+    "viewport": "1024x768",
+    "pageHeight": 8358,
+    "overflowX": 0,
+    "sections": [
+      {
+        "id": "top",
+        "top": 0,
+        "height": 1239
+      },
+      {
+        "id": "work",
+        "top": 1239,
+        "height": 2583
+      },
+      {
+        "id": "services",
+        "top": 3822,
+        "height": 792
+      },
+      {
+        "id": "process",
+        "top": 4614,
+        "height": 1095
+      },
+      {
+        "id": "about",
+        "top": 5708,
+        "height": 722
+      },
+      {
+        "id": "faq",
+        "top": 6430,
+        "height": 933
+      },
+      {
+        "id": "contact",
+        "top": 7363,
+        "height": 886
+      }
+    ],
+    "brokenImages": 0,
+    "consoleErrors": [],
+    "failedRequests": []
+  },
+  {
+    "viewport": "1366x650",
+    "pageHeight": 7961,
+    "overflowX": 0,
+    "sections": [
+      {
+        "id": "top",
+        "top": 0,
+        "height": 650
+      },
+      {
+        "id": "work",
+        "top": 650,
+        "height": 2662
+      },
+      {
+        "id": "services",
+        "top": 3312,
+        "height": 821
+      },
+      {
+        "id": "process",
+        "top": 4133,
+        "height": 1113
+      },
+      {
+        "id": "about",
+        "top": 5246,
+        "height": 772
+      },
+      {
+        "id": "faq",
+        "top": 6017,
+        "height": 946
+      },
+      {
+        "id": "contact",
+        "top": 6963,
+        "height": 890
+      }
+    ],
+    "brokenImages": 0,
+    "consoleErrors": [],
+    "failedRequests": []
+  },
+  {
+    "viewport": "1440x900",
+    "pageHeight": 8300,
+    "overflowX": 0,
+    "sections": [
+      {
+        "id": "top",
+        "top": 0,
+        "height": 900
+      },
+      {
+        "id": "work",
+        "top": 900,
+        "height": 2684
+      },
+      {
+        "id": "services",
+        "top": 3584,
+        "height": 859
+      },
+      {
+        "id": "process",
+        "top": 4443,
+        "height": 1123
+      },
+      {
+        "id": "about",
+        "top": 5566,
+        "height": 782
+      },
+      {
+        "id": "faq",
+        "top": 6348,
+        "height": 952
+      },
+      {
+        "id": "contact",
+        "top": 7299,
+        "height": 892
+      }
+    ],
+    "brokenImages": 0,
+    "consoleErrors": [],
+    "failedRequests": []
+  },
+  {
+    "viewport": "1920x1080",
+    "pageHeight": 8558,
+    "overflowX": 0,
+    "sections": [
+      {
+        "id": "top",
+        "top": 0,
+        "height": 1080
+      },
+      {
+        "id": "work",
+        "top": 1080,
+        "height": 2703
+      },
+      {
+        "id": "services",
+        "top": 3783,
+        "height": 868
+      },
+      {
+        "id": "process",
+        "top": 4651,
+        "height": 1158
+      },
+      {
+        "id": "about",
+        "top": 5809,
+        "height": 783
+      },
+      {
+        "id": "faq",
+        "top": 6591,
+        "height": 962
+      },
+      {
+        "id": "contact",
+        "top": 7554,
+        "height": 897
+      }
+    ],
+    "brokenImages": 0,
+    "consoleErrors": [],
+    "failedRequests": []
+  }
+]
