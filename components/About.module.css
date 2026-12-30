@@ -45,3 +45,7 @@
   .statementArea > figure { background:var(--frost); border:var(--frost-edge); border-radius:20px; box-shadow:var(--frost-shadow); padding:12px; }
 }
 @media(max-width:370px) { .statementArea > figure { padding-inline:6px; } }
+
+/* Give the approved copy breathing room around the reveal. */
+@media(min-width:901px) { .layout { gap:clamp(56px,7vw,112px); } }
+.details p + p { margin-top:1.35em; }

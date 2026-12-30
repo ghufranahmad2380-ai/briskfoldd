@@ -7,6 +7,8 @@ import FAQ from "@/components/FAQ";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import MotionDirector from "@/components/MotionDirector";
+import LetterGridPreloader from "@/components/LetterGridPreloader";
+import footerReveal from "@/components/FooterReveal.module.css";
 import StructuredData from "@/components/StructuredData";
 import { services } from "@/components/services-data";
 import { emailAddress } from "@/components/contactDetails";
@@ -44,9 +46,10 @@ const siteGraph = [
 export default function Home() {
   return (
     <>
+      <LetterGridPreloader />
       <MotionDirector />
       <StructuredData nodes={siteGraph} />
-      <main>
+      <main className={footerReveal.foreground}>
         <Hero />
         <SelectedWork />
         <Services />

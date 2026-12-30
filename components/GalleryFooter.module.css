@@ -1,0 +1,69 @@
+.gallery {
+  position: relative;
+  isolation: isolate;
+  height: min(94vh, 66vw);
+  height: min(94svh, 66vw);
+  overflow: hidden;
+  overflow: clip;
+  color: #f8f1e4;
+  background: #0c0b0a;
+  container-type: inline-size;
+}
+.scene {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(0,var(--offset,0px),0);
+  pointer-events: none;
+}
+.image {
+  position: absolute;
+  inset: 0 0 26%;
+  background-image: linear-gradient(to bottom,transparent 81%,#0c0b0a 100%),
+    url("/Briskfold-Gallery.webp");
+  background-position: 47% 79%;
+  background-size: cover;
+}
+.name {
+  position: absolute;
+  left: 50%;
+  bottom: max(5%, env(safe-area-inset-bottom));
+  font: 400 min(21.8vw, 36vh)/1 var(--font-bodoni), Georgia, serif;
+  font-size: min(21.8cqw, 36svh);
+  letter-spacing: -.062em;
+  white-space: nowrap;
+  transform: translateX(-50%) scale(var(--scale,1));
+  transform-origin: center bottom;
+  text-rendering: geometricPrecision;
+}
+.top {
+  position: absolute;
+  top: 5%;
+  left: 5%;
+  color: #fff7eb;
+  text-decoration: none;
+  font: 700 clamp(13px,1vw,16px)/1.2 var(--font-manrope),sans-serif;
+  padding: 0 17px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  border-radius: 48px;
+  border: 1px solid #fff4;
+  background: #0c0b0a9e;
+}
+.top:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.top:hover { background-color:#14110deb; }
+@media (max-aspect-ratio: 6/5) {
+  .gallery { height: min(90svh, 136vw); }
+  .image { bottom: 19%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene { transform:none; }
+  .name { transform:translateX(-50%); }
+}
+@media (max-aspect-ratio: 6/5) {
+  .top { left: auto; right: 5%; }
+}
+@media (min-aspect-ratio: 1/1) and (max-aspect-ratio: 6/5) {
+  .image { bottom: 24%; }
+}

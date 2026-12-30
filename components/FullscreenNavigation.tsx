@@ -1,10 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
+import { createPortal, flushSync } from "react-dom";
 import { gsap } from "gsap";
 import { usePathname, useRouter } from "next/navigation";
 import { emailAddress, whatsappContactUrl } from "./contactDetails";
+import ContactMethodIcon from "./ContactMethodIcon";
+import { jumpToWithSmoothScroll } from "./smoothScrollController";
 import styles from "./FullscreenNavigation.module.css";
 
 const destinations = [
@@ -20,20 +22,46 @@ const destinations = [
 export default function FullscreenNavigation() {
   const pathname = usePathname();
   const router = useRouter();
-  const [slot, setSlot] = useState<Element | null>(null);
+  const [portalRoot, setPortalRoot] = useState<HTMLElement | null>(null);
   const [visible, setVisible] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [active, setActive] = useState("top");
+  const [tone, setTone] = useState<"light" | "dark">("light");
+  const [curtainVisible, setCurtainVisible] = useState(false);
   const overlay = useRef<HTMLDivElement>(null);
+  const curtain = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
-  const closeButton = useRef<HTMLButtonElement>(null);
   const timeline = useRef<gsap.core.Timeline | null>(null);
+  const curtainTween = useRef<gsap.core.Tween | null>(null);
+  const transitioning = useRef(false);
   const pending = useRef<string | null>(null);
+  const routeResolve = useRef<((target: HTMLElement) => void) | null>(null);
   const destinationFocus = useRef<HTMLElement | null>(null);
   const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   useEffect(() => {
-    setSlot(document.querySelector("[data-menu-slot]"));
+    setPortalRoot(document.body);
+  }, []);
+
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        if (!trigger.current) return;
+        const rect = trigger.current.getBoundingClientRect();
+        const x = rect.left + rect.width / 2;
+        const y = rect.top + rect.height / 2;
+        const dark = document.elementsFromPoint(x, y).some((element) =>
+          element !== trigger.current && !element.closest("#site-navigation-dialog, [data-floating-menu]") &&
+          Boolean(element.closest("#services, #process, #faq, footer")));
+        setTone(dark ? "dark" : "light");
+      });
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", update); window.removeEventListener("resize", update); };
   }, [pathname]);
 
   useEffect(() => {
@@ -85,7 +113,7 @@ export default function FullscreenNavigation() {
   }, [visible]);
 
   const close = useCallback((focusDestination = false) => {
-    if (!visible) return;
+    if (!visible || transitioning.current) return;
     timeline.current?.kill();
     setExpanded(false);
     if (reduced() || !overlay.current) { restore(focusDestination); return; }
@@ -95,6 +123,7 @@ export default function FullscreenNavigation() {
   }, [restore, visible]);
 
   const open = () => {
+    if (transitioning.current) return;
     timeline.current?.kill();
     setExpanded(true);
     setVisible(true);
@@ -103,15 +132,15 @@ export default function FullscreenNavigation() {
   useEffect(() => {
     if (!visible || !overlay.current) return;
     const node = overlay.current;
-    const background = Array.from(document.body.children).filter((element): element is HTMLElement => element instanceof HTMLElement && element !== node && !["SCRIPT", "STYLE"].includes(element.tagName));
+    const background = Array.from(document.body.children).filter((element): element is HTMLElement => element instanceof HTMLElement && element !== node && element !== trigger.current && !["SCRIPT", "STYLE"].includes(element.tagName));
     const previous = background.map((element) => element.inert);
     const previousOverflow = document.body.style.overflow;
     background.forEach((element) => { element.inert = true; });
     document.body.style.overflow = "hidden";
-    closeButton.current?.focus();
+    if (reduced()) node.querySelector<HTMLElement>("[data-nav-link]")?.focus();
     if (!reduced()) {
       timeline.current?.kill();
-      timeline.current = gsap.timeline()
+      timeline.current = gsap.timeline({ onComplete: () => node.querySelector<HTMLElement>("[data-nav-link]")?.focus() })
         .fromTo(node, { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: .65, ease: "power3.inOut" }, 0)
         .fromTo(node.querySelectorAll("[data-nav-heading], [data-nav-rule]"), { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: .45, stagger: .04, ease: "power3.out" }, .2)
         .fromTo(node.querySelectorAll("[data-nav-link]"), { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: .5, stagger: .07, ease: "power4.out" }, .27)
@@ -120,7 +149,7 @@ export default function FullscreenNavigation() {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") { event.preventDefault(); close(); return; }
       if (event.key !== "Tab") return;
-      const focusables = Array.from(node.querySelectorAll<HTMLElement>('button, a[href]')).filter((item) => item.getClientRects().length > 0 && getComputedStyle(item).visibility !== "hidden");
+      const focusables = [trigger.current, ...Array.from(node.querySelectorAll<HTMLElement>('a[href]'))].filter((item): item is HTMLElement => Boolean(item && item.getClientRects().length > 0 && getComputedStyle(item).visibility !== "hidden"));
       const first = focusables[0];
       const last = focusables.at(-1);
       if (!first || !last) return;
@@ -136,56 +165,133 @@ export default function FullscreenNavigation() {
     };
   }, [visible, close]);
 
-  const finishNavigation = useCallback((id: string) => {
+  const placeDestination = useCallback((id: string) => {
     const target = document.getElementById(id);
-    if (!target) return false;
+    if (!target) return null;
     const originalBehavior = document.documentElement.style.scrollBehavior;
     document.documentElement.style.scrollBehavior = "auto";
-    target.scrollIntoView({ block: "start", behavior: "instant" });
+    if (!jumpToWithSmoothScroll(target)) target.scrollIntoView({ block: "start", behavior: "instant" });
     document.documentElement.style.scrollBehavior = originalBehavior;
     if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
-    destinationFocus.current = target;
     setActive(id);
     pending.current = null;
+    return target;
+  }, []);
+
+  const finishNavigation = useCallback((id: string) => {
+    const target = placeDestination(id);
+    if (!target) return false;
+    destinationFocus.current = target;
     close(true);
     return true;
-  }, [close]);
+  }, [close, placeDestination]);
 
   useEffect(() => {
     if (pathname !== "/" || !pending.current) return;
     const id = pending.current;
-    const frame = requestAnimationFrame(() => finishNavigation(id));
+    const frame = requestAnimationFrame(() => {
+      const target = placeDestination(id);
+      if (!target) return;
+      if (routeResolve.current) {
+        routeResolve.current(target);
+        routeResolve.current = null;
+      } else {
+        destinationFocus.current = target;
+        close(true);
+      }
+    });
     return () => cancelAnimationFrame(frame);
-  }, [pathname, finishNavigation]);
+  }, [pathname, close, placeDestination]);
 
-  const navigate = (id: string) => {
+  const navigate = async (id: string) => {
+    if (transitioning.current) return;
     timeline.current?.kill();
-    setActive(id);
-    const go = () => {
-      const href = pathname === "/" ? `#${id}` : `/#${id}`;
+    const href = pathname === "/" ? `#${id}` : `/#${id}`;
+    const go = async () => {
+      if (pathname === "/") {
+        window.history.pushState(null, "", href);
+        return placeDestination(id);
+      } else {
+        pending.current = id;
+        return new Promise<HTMLElement | null>((resolve) => {
+          const timeout = window.setTimeout(() => {
+            routeResolve.current = null;
+            pending.current = null;
+            resolve(null);
+          }, 10000);
+          routeResolve.current = (target) => {
+            window.clearTimeout(timeout);
+            resolve(target);
+          };
+          router.push(href, { scroll: false });
+        });
+      }
+    };
+    if (reduced() || !overlay.current) {
+      setActive(id);
       if (pathname === "/") {
         window.history.pushState(null, "", href);
         finishNavigation(id);
       } else {
         pending.current = id;
-        router.push(href);
+        router.push(href, { scroll: false });
       }
+      return;
+    }
+
+    transitioning.current = true;
+    const previousOverflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    const blockKeys = (event: KeyboardEvent) => {
+      event.preventDefault();
+      event.stopImmediatePropagation();
     };
-    if (reduced() || !overlay.current) { go(); return; }
-    timeline.current = gsap.timeline({ onComplete: go })
-      .to(overlay.current.querySelectorAll(`[data-nav-link]:not([data-id="${id}"])`), { autoAlpha: 0, x: -12, duration: .22, stagger: .025, ease: "power2.in" })
-      .to(overlay.current.querySelector(`[data-id="${id}"]`), { x: 10, duration: .15, ease: "power2.out" }, 0);
+    document.addEventListener("keydown", blockKeys, true);
+    flushSync(() => setCurtainVisible(true));
+    const panels = curtain.current?.querySelectorAll<HTMLElement>("[data-curtain-panel]");
+    if (!panels || panels.length !== 2) {
+      document.removeEventListener("keydown", blockKeys, true);
+      document.documentElement.style.overflow = previousOverflow;
+      transitioning.current = false;
+      setCurtainVisible(false);
+      if (pathname === "/") { window.history.pushState(null, "", href); finishNavigation(id); }
+      else { pending.current = id; router.push(href, { scroll: false }); }
+      return;
+    }
+    panels.forEach((panel) => { panel.style.transform = "none"; });
+    gsap.set(panels, { xPercent: (index: number) => index === 0 ? -101 : 101 });
+    let target: HTMLElement | null = null;
+    try {
+      await new Promise<void>((resolve) => {
+        curtainTween.current = gsap.to(panels, { xPercent: 0, duration: .55, ease: "power4.inOut", onComplete: resolve });
+      });
+      flushSync(() => { setExpanded(false); setVisible(false); });
+      const minimumCover = new Promise<void>((resolve) => window.setTimeout(resolve, 100));
+      const destination = go();
+      target = await destination;
+      await minimumCover;
+      if (target) window.dispatchEvent(new CustomEvent("briskfold:reveal-section", { detail: { id } }));
+      await new Promise<void>((resolve) => {
+        curtainTween.current = gsap.to(panels, { xPercent: (index: number) => index === 0 ? -101 : 101, duration: .7, ease: "power4.inOut", onComplete: resolve });
+      });
+    } finally {
+      curtainTween.current = null;
+      setCurtainVisible(false);
+      document.documentElement.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", blockKeys, true);
+      transitioning.current = false;
+      (target ?? trigger.current)?.focus({ preventScroll: true });
+    }
   };
 
   return <>
-    {slot && createPortal(<button ref={trigger} type="button" className={styles.trigger} aria-label="Open menu" aria-expanded={expanded} aria-controls="site-navigation-dialog" onClick={open}>
+    {portalRoot && createPortal(<button ref={trigger} data-floating-menu data-tone={visible ? "dark" : tone} type="button" className={styles.trigger} aria-label={visible ? "Close menu" : "Open menu"} aria-expanded={expanded} aria-controls="site-navigation-dialog" onClick={() => transitioning.current ? undefined : visible ? close() : open()}>
       <span aria-hidden="true" /><span aria-hidden="true" />
-    </button>, slot)}
+    </button>, portalRoot)}
     {visible && createPortal(<div ref={overlay} id="site-navigation-dialog" className={styles.overlay} role="dialog" aria-modal="true" aria-label="Site navigation">
       <div className={styles.inner}>
         <div className={styles.top}>
           <span data-nav-heading className={styles.brand}>Briskfold</span>
-          <button ref={closeButton} type="button" className={styles.close} onClick={() => close()} aria-label="Close menu"><span aria-hidden="true" /></button>
         </div>
         <div className={styles.columns}>
           <div className={styles.intro} data-nav-heading><span>Explore</span><p>Independent digital studio</p></div>
@@ -196,8 +302,9 @@ export default function FullscreenNavigation() {
           </nav>
         </div>
         <div data-nav-rule className={styles.rule} />
-        <div data-nav-meta className={styles.meta}><a href={`mailto:${emailAddress}`}>{emailAddress}</a><a href={whatsappContactUrl} target="_blank" rel="noopener noreferrer">WhatsApp: +966 58 142 0556</a></div>
+        <div data-nav-meta className={styles.meta}><a href={`mailto:${emailAddress}`}><ContactMethodIcon kind="email" />Email us</a><a href={whatsappContactUrl} target="_blank" rel="noopener noreferrer"><ContactMethodIcon kind="whatsapp" />WhatsApp</a></div>
       </div>
     </div>, document.body)}
+    {curtainVisible && createPortal(<div ref={curtain} className={styles.curtain} data-navigation-curtain aria-hidden="true"><div data-curtain-panel="left" className={styles.curtainLeft} /><div data-curtain-panel="right" className={styles.curtainRight} /></div>, document.body)}
   </>;
 }

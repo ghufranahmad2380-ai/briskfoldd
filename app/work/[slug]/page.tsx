@@ -7,6 +7,7 @@ import StructuredData from "@/components/StructuredData";
 import { absoluteUrl, publicPage, siteName, siteUrl } from "../../site";
 import { workPages } from "../projects";
 import styles from "./work.module.css";
+import footerReveal from "@/components/FooterReveal.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -48,11 +49,11 @@ export default async function WorkPage({ params }: Props) {
           ],
         },
       ]} />
+      <div className={footerReveal.foreground}>
       <div className={styles.page} id="top">
         <a className="skip-link" href="#project">Skip to project</a>
         <header className={styles.header}>
           <a className={styles.wordmark} href="/">Briskfold</a>
-          <span data-menu-slot className="navigation-slot" />
         </header>
         <main id="project" tabIndex={-1}>
           <div className={styles.intro}>
@@ -99,6 +100,7 @@ export default async function WorkPage({ params }: Props) {
             <a href={`/work/${next.slug}`}>Next project <span>{next.name} →</span></a>
           </nav>
         </main>
+      </div>
       </div>
       <Footer />
     </>

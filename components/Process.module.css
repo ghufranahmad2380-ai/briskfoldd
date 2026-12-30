@@ -51,3 +51,12 @@
 /* Frosted glass */
 .section { background-image:var(--frost-navy); }
 .number { border-radius:20px; box-shadow:var(--frost-dark-shadow); }
+
+.headingArea h2 { font-size:clamp(3.75rem,5.2vw,5rem); }
+.step:not(:last-child) { padding-bottom:clamp(56px,6vw,88px); }
+.stepHeading h3 { font-size:clamp(2.5rem,3.5vw,3.65rem); }
+@media(max-width:767px) {
+  .headingArea h2 { font-size:clamp(2.5rem,10vw,3.3rem); }
+  .step:not(:last-child) { padding-bottom:34px; }
+  .stepHeading h3 { font-size:clamp(2.25rem,9.4vw,3rem); }
+}

@@ -21,71 +21,59 @@ export default function Hero() {
   const root = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
+    let cleanup: (() => void) | undefined;
+    let started = false;
+    const run = () => {
+    if (started) return;
+    started = true;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (sessionStorage.getItem("briskfold-kinetic-played") === "1") return;
     const section = root.current;
-    const copy = section?.querySelector<HTMLElement>(".hero-copy");
     const title = section?.querySelector<HTMLElement>(".hero-title");
-    const art = section?.querySelector<HTMLElement>(".hero-art");
-    const rule = section?.querySelector<HTMLElement>(".hero-rule");
-    const supporting = section?.querySelector<HTMLElement>(".hero-copy > p.hero-reveal");
-    const actions = section?.querySelector<HTMLElement>(".hero-copy > div.hero-reveal:last-child");
-    const wordmark = section?.querySelector<HTMLElement>(".wordmark");
-    const words = section?.querySelectorAll<HTMLElement>(".kinetic-word");
-    if (!section || !copy || !title || !art || !rule || !supporting || !actions || !wordmark || !words?.length) return;
+    const stage = section?.querySelector<HTMLElement>(".headline-stage");
+    const viewport = section?.querySelector<HTMLElement>(".kinetic-viewport");
+    const track = section?.querySelector<HTMLElement>(".kinetic-track");
+    const lines = section?.querySelectorAll<HTMLElement>("h1 .headline-line");
+    if (!section || !title || !stage || !viewport || !track || !lines?.length) return;
 
     sessionStorage.setItem("briskfold-kinetic-played", "1");
-    const field = document.createElement("div");
-    field.className = "kinetic-field";
-    field.setAttribute("aria-hidden", "true");
-    field.style.height = `${title.offsetHeight}px`;
-    const track = document.createElement("div");
-    track.className = "kinetic-track";
-    for (let index = 0; index < 8; index += 1) {
-      const row = document.createElement("p");
-      row.className = "kinetic-repeat-row";
-      row.textContent = index % 2 === 0 ? "Websites worth visiting." : "Software worth using.";
-      track.append(row);
-    }
-    field.append(track);
-    copy.append(field);
     const height = title.offsetHeight;
-    gsap.set(wordmark, { autoAlpha: 0, y: 9 });
-    gsap.set(words, { clipPath: "inset(0 100% 0 0)", yPercent: 26 });
-    gsap.set(art, { clipPath: "inset(0 0 9% 0)", autoAlpha: 0 });
-    const timeline = gsap.timeline({ defaults: { ease: "power3.out" }, onComplete: () => {
-      field.remove();
-      gsap.set([title, wordmark, art, rule, supporting, actions, ...words], { clearProps: "all" });
-    } });
-
-    // The source video reveals clipped words, assembles them, then sends repeated rows upward.
-    timeline.fromTo(wordmark, { autoAlpha: 0, y: 9 }, { autoAlpha: 1, y: 0, duration: .42 }, 0);
-    timeline.fromTo(words, { clipPath: "inset(0 100% 0 0)", yPercent: 26 },
-      { clipPath: "inset(0 0% 0 0)", yPercent: 0, duration: .42, stagger: .065 }, .05);
-    timeline.fromTo(art, { clipPath: "inset(0 0 9% 0)", autoAlpha: 0 },
-      { clipPath: "inset(0 0 0 0)", autoAlpha: 1, duration: .86 }, .12);
-    timeline.fromTo(title, { x: -8, scale: .97, transformOrigin: "left center" },
-      { x: 0, scale: 1, duration: .47 }, .8);
-    timeline.to(title, { y: -10, scale: .8, opacity: .14, duration: .3, ease: "power3.inOut" }, 1.3);
-    timeline.set(field, { visibility: "visible" }, 1.3);
-    timeline.fromTo(field, { opacity: 0 }, { opacity: 1, duration: .27 }, 1.3);
-    timeline.fromTo(track, { y: height * .72, scale: .86 }, { y: height * .46, scale: 1, duration: .3 }, 1.3);
-    timeline.to(track, { y: -height * .82, duration: 1.4, ease: "none" }, 1.6);
-    timeline.to(field, { opacity: 0, duration: .4 }, 3.0);
-    timeline.to(title, { y: 0, scale: 1, opacity: 1, duration: .84, ease: "power4.out" }, 3.05);
-    timeline.fromTo(rule, { scaleX: .2, transformOrigin: "left" }, { scaleX: 1, duration: .54 }, 3.43);
-    timeline.fromTo(supporting, { opacity: .85, y: 6 }, { opacity: 1, y: 0, duration: .55 }, 3.55);
-    timeline.fromTo(actions, { opacity: .9, y: 5 }, { opacity: 1, y: 0, duration: .49 }, 3.69);
-    timeline.to({}, { duration: .22 }, 4.18);
+    stage.style.setProperty("--kinetic-height", `${height}px`);
+    document.documentElement.dataset.heroEntrance = "running";
+    gsap.set(lines, { clearProps: "transform" });
+    gsap.set(lines, { yPercent: 110 });
+    gsap.set(track, { y: 0 });
+    const finish = () => {
+      document.documentElement.removeAttribute("data-hero-entrance");
+      stage.classList.add("kinetic-complete");
+      gsap.set([title, viewport, track, ...lines], { clearProps: "all" });
+      stage.style.removeProperty("--kinetic-height");
+    };
+    const timeline = gsap.timeline({ onComplete: finish });
+    timeline.to(lines, { yPercent: 0, duration: .72, stagger: .12, ease: "power3.out" }, 0);
+    timeline.set(viewport, { autoAlpha: 1 }, 1.12);
+    timeline.set(title, { autoAlpha: 0 }, 1.12);
+    timeline.to(track, { y: -3 * height, duration: 2.15, ease: "power3.out" }, 1.12);
+    timeline.set(title, { autoAlpha: 1 }, 3.27);
+    timeline.set(viewport, { autoAlpha: 0 }, 3.27);
+    timeline.to({}, { duration: .23 }, 3.27);
 
     const finishOnInteraction = () => timeline.progress(1);
     section.addEventListener("focusin", finishOnInteraction);
     section.addEventListener("pointerdown", finishOnInteraction);
-    return () => {
+    cleanup = () => {
       section.removeEventListener("focusin", finishOnInteraction);
       section.removeEventListener("pointerdown", finishOnInteraction);
       timeline.kill();
-      field.remove();
+      finish();
+    };
+    };
+    if (document.documentElement.dataset.briskfoldPreload === "pending") {
+      window.addEventListener("briskfold:preloader-reveal", run);
+    } else run();
+    return () => {
+      window.removeEventListener("briskfold:preloader-reveal", run);
+      cleanup?.();
     };
   }, { scope: root });
 
@@ -96,17 +84,28 @@ export default function Hero() {
 
       <header className="site-header mx-auto flex h-20 w-full max-w-[1180px] flex-none items-center justify-between px-6 sm:px-10 xl:px-0">
         <a href="#top" className="wordmark font-display text-[1.85rem] leading-none tracking-[-0.055em] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-deep">Briskfold</a>
-        <span data-menu-slot className="navigation-slot" />
       </header>
 
       <section aria-labelledby="hero-title" className="hero-content mx-auto flex h-[calc(100svh-80px)] w-full max-w-[1180px] flex-col justify-center px-6 sm:px-10 xl:px-0">
         <div className="hero-copy">
-          <h1 id="hero-title" tabIndex={-1} aria-label="Websites worth visiting. Software worth using." className="hero-title font-display">
-            <span className="headline-line"><span className="kinetic-word">Websites</span></span>{" "}
-            <span className="headline-line"><span className="kinetic-word">worth</span>{" "}<span className="kinetic-word">visiting.</span></span>{" "}
-            <span className="headline-line"><span className="kinetic-word">Software</span></span>{" "}
-            <span className="headline-line"><span className="kinetic-word">worth</span>{" "}<span className="kinetic-word">using.</span></span>
-          </h1>
+          <div className="headline-stage">
+            <h1 id="hero-title" tabIndex={-1} aria-label="Websites worth visiting. Software worth using." className="hero-title font-display">
+              <span className="headline-mask"><span className="headline-line">Websites</span></span>
+              <span className="headline-mask"><span className="headline-line">worth visiting.</span></span>
+              <span className="headline-mask"><span className="headline-line">Software</span></span>
+              <span className="headline-mask"><span className="headline-line">worth using.</span></span>
+            </h1>
+            <div className="kinetic-viewport" aria-hidden="true">
+              <div className="kinetic-track">
+                {[0, 1, 2, 3].map((index) => <div className="kinetic-copy hero-title font-display" key={index}>
+                  <span className="headline-mask"><span className="headline-line">Websites</span></span>
+                  <span className="headline-mask"><span className="headline-line">worth visiting.</span></span>
+                  <span className="headline-mask"><span className="headline-line">Software</span></span>
+                  <span className="headline-mask"><span className="headline-line">worth using.</span></span>
+                </div>)}
+              </div>
+            </div>
+          </div>
           <div className="hero-rule mt-8 h-px w-[min(100%,480px)] bg-gold sm:mt-10" />
           <p className="hero-reveal mt-6 max-w-[480px] text-[1.125rem] leading-[1.6] text-deep">Briskfold is an independent digital studio designing websites, web applications and tools for growing businesses.</p>
           <div className="hero-reveal mt-8 flex flex-wrap items-center gap-x-9 gap-y-5 sm:mt-10">

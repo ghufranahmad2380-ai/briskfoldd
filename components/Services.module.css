@@ -59,3 +59,20 @@
   .trigger { font-size:clamp(1.2rem,5.5vw,1.85rem); grid-template-columns:19px minmax(0,1fr) 28px; gap:10px; min-height:73px; overflow-wrap:anywhere; }
   .contentInner { padding-left:0; }
 }
+.item { transition:transform .22s ease, border-color .22s ease, box-shadow .22s ease; }
+.item:hover { transform:translateY(-2px); box-shadow:var(--clay-dark-shadow); }
+.item:active { transform:translateY(1px) scale(.995); box-shadow:inset 0 2px 6px rgb(16 30 53 / .35); }
+.marker, .active .marker { border:1px solid var(--color-teal-light); border-radius:11px; background:var(--color-teal-light); color:var(--color-deep); box-shadow:var(--clay-dark-shadow); transition:transform .22s ease, box-shadow .22s ease; }
+.active .marker { border-color:var(--color-gold); background:var(--color-gold); }
+@media (prefers-reduced-motion:reduce) { .item, .marker { transition:none; } }
+
+/* The service list reads as oversized, ruled typography beside the illustration. */
+.list { border-top:1px solid rgba(248,245,239,.28); }
+.item,.item:hover,.item.active { margin:0; padding-inline:12px 0; border:0; border-bottom:1px solid rgba(248,245,239,.28); border-left:2px solid transparent; border-radius:0; background:none; box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none; }
+.item.active { border-left-color:var(--color-gold); }
+.item:hover { box-shadow:none; }
+.trigger { font-size:clamp(2rem,3.2vw,3.35rem); min-height:104px; }
+.trigger:hover > span:nth-child(2),.active .trigger > span:nth-child(2) { text-decoration:none; }
+@media(max-width:767px) {
+  .trigger { min-height:82px; font-size:clamp(1.5rem,6.2vw,2.15rem); }
+}

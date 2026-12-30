@@ -3,6 +3,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import styles from "./Contact.module.css";
 import { emailAddress, whatsappContactUrl } from "./contactDetails";
+import ContactMethodIcon from "./ContactMethodIcon";
 const web3FormsKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY?.trim() ?? "";
 
 type Values = {
@@ -127,8 +128,8 @@ export default function Contact() {
             <p className={styles.invitation}>Tell me about your project.</p>
             <p className={styles.explanation}>Share a few details and I&apos;ll reply so we can discuss scope and next steps.</p>
             <div className={styles.contactLinks}>
-              <div><span>WhatsApp</span><a href={whatsappContactUrl} target="_blank" rel="noopener noreferrer">+966 58 142 0556</a></div>
-              <div><span>Email</span><a href={`mailto:${emailAddress}`}>{emailAddress}</a></div>
+              <div><a href={whatsappContactUrl} target="_blank" rel="noopener noreferrer"><ContactMethodIcon kind="whatsapp" />WhatsApp</a></div>
+              <div><a href={`mailto:${emailAddress}`}><ContactMethodIcon kind="email" />Email us</a></div>
             </div>
           </div>
 
@@ -183,8 +184,8 @@ export default function Contact() {
               {status === "error" && <p>We couldn&apos;t email your enquiry. Your text is still here. Try again, or use WhatsApp or email.</p>}
               {status === "unavailable" && <p>Email sending is not configured yet. Your text is still here. Use WhatsApp or email.</p>}
               <div className={styles.followUpActions}>
-                <a href={whatsappEnquiry} target="_blank" rel="noopener noreferrer">Send on WhatsApp</a>
-                {status !== "success" && <a href={`mailto:${emailAddress}`}>Email us instead</a>}
+                <a href={whatsappEnquiry} target="_blank" rel="noopener noreferrer"><ContactMethodIcon kind="whatsapp" />Send on WhatsApp</a>
+                {status !== "success" && <a href={`mailto:${emailAddress}`}><ContactMethodIcon kind="email" />Email us instead</a>}
                 <button type="button" onClick={startNewEnquiry}>Start a new enquiry</button>
               </div>
             </div>}

@@ -1,0 +1,2 @@
+.foreground { position:relative; z-index:1; background:var(--color-warm-paper); }
+@media(prefers-reduced-motion:reduce) { .foreground { position:static; } }

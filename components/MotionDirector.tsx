@@ -8,8 +8,7 @@ const groups = [
   { selector: "#work article > div:first-child, #about figure[aria-label='LYLIA Café design comparison'], #project figure", kind: "visual" },
   { selector: "#about .motion-about-statement", kind: "statement" },
   { selector: "#work article h3, #services .motion-service-title, #process li h3, #faq h3, #contact legend, #project h2", kind: "title" },
-  { selector: "#work article p, #work article dl, #work article .motion-actions, #services .motion-service-row, #process li, #about .motion-about-detail > p, #faq h4, #contact .motion-contact-item > p, #contact .motion-contact-item > div, #contact .motion-form-fields > div, #project p, footer a", kind: "rise" },
-  { selector: "footer .motion-footer-brand", kind: "brand" },
+  { selector: "#work article p, #work article dl, #work article .motion-actions, #services .motion-service-row, #process li, #about .motion-about-detail > p, #faq h4, #contact .motion-contact-item > p, #contact .motion-contact-item > div, #contact .motion-form-fields > div, #project p", kind: "rise" },
 ] as const;
 
 export default function MotionDirector() {
@@ -48,9 +47,19 @@ export default function MotionDirector() {
       targets.forEach((element) => element.classList.add("motion-visible"));
     };
     reduced.addEventListener("change", onMotionChange);
+    const replaySection = (event: Event) => {
+      const id = (event as CustomEvent<{ id: string }>).detail?.id;
+      const section = id && document.getElementById(id);
+      if (!section) return;
+      const inSection = targets.filter((element) => section.contains(element));
+      inSection.forEach((element) => element.classList.remove("motion-visible"));
+      requestAnimationFrame(() => requestAnimationFrame(() => inSection.forEach((element) => element.classList.add("motion-visible"))));
+    };
+    window.addEventListener("briskfold:reveal-section", replaySection);
     return () => {
       observer.disconnect();
       reduced.removeEventListener("change", onMotionChange);
+      window.removeEventListener("briskfold:reveal-section", replaySection);
       targets.forEach((element) => {
         element.classList.remove("motion-pending", "motion-visible");
         delete element.dataset.motionKind;

@@ -103,7 +103,7 @@ for (const [width, height] of [[360, 800], [390, 844], [430, 932], [768, 1024], 
   test(String(width) + "×" + String(height) + " final hero layout", async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.goto("/");
-    await page.waitForFunction(() => sessionStorage.getItem("briskfold-kinetic-played") === "1" && !document.querySelector(".kinetic-field"), undefined, { timeout: 8000 });
+    await page.waitForFunction(() => sessionStorage.getItem("briskfold-kinetic-played") === "1" && !document.documentElement.hasAttribute("data-hero-entrance"), undefined, { timeout: 8000 });
     const result = await page.evaluate(() => {
       const header = document.querySelector(".site-header")!.getBoundingClientRect();
       const hero = document.querySelector(".hero-content")!.getBoundingClientRect();
@@ -144,7 +144,7 @@ for (const [width, height] of [[360, 800], [390, 844], [430, 932], [768, 1024], 
         copyLeft: document.querySelector(".hero-copy")!.getBoundingClientRect().left,
         headlineTop: heading.getBoundingClientRect().top,
         textRight,
-        lineHeights: [...document.querySelectorAll(".headline-line")].map((line) => line.getBoundingClientRect().height),
+        lineHeights: [...document.querySelectorAll("h1 .headline-line")].map((line) => line.getBoundingClientRect().height),
         lineHeight: parseFloat(getComputedStyle(heading).lineHeight),
         buttons: [...document.querySelectorAll(".venom-slot, .hero-reveal .secondary-link")].map((link) => link.getBoundingClientRect().toJSON()),
         firstMark: point(750, 350),
@@ -240,4 +240,28 @@ test("hero image is preloaded and optimized as WebP", async ({ page }) => {
   });
   expect(response.ok()).toBe(true);
   expect(response.headers()["content-type"]).toContain("image/webp");
+});
+
+test("hero grows around its glass panel on short and changing viewports", async ({ page }) => {
+  for (const [width, height] of [[1100, 500], [1280, 500], [1440, 550], [1920, 600], [844, 390], [667, 375], [390, 800], [390, 640]] as const) {
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    const bounds = await page.evaluate(() => {
+      const rect = (selector: string) => document.querySelector(selector)!.getBoundingClientRect();
+      const shell = rect(".hero-shell");
+      const copy = rect(".hero-copy");
+      const panel = getComputedStyle(document.querySelector(".hero-copy")!, "::before");
+      return {
+        shellBottom: shell.bottom,
+        panelTop: copy.top + parseFloat(panel.top),
+        panelBottom: copy.bottom - parseFloat(panel.bottom),
+        artBottom: rect(".hero-art").bottom,
+        horizontalOverflow: document.documentElement.scrollWidth - innerWidth,
+      };
+    });
+    expect(bounds.horizontalOverflow, `${width}×${height}`).toBeLessThanOrEqual(0);
+    expect(bounds.panelTop, `${width}×${height}`).toBeGreaterThanOrEqual(-1);
+    expect(bounds.panelBottom, `${width}×${height}`).toBeLessThanOrEqual(bounds.shellBottom + 1);
+    expect(bounds.artBottom, `${width}×${height}`).toBeLessThanOrEqual(bounds.shellBottom + 1);
+  }
 });

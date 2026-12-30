@@ -27,6 +27,7 @@ test("page stays readable across required viewports and breakpoints", async ({ p
 
 test("navigation and portfolio classification remain accurate", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript(() => sessionStorage.setItem("briskfold-preloader-played", "1"));
   await page.goto("/");
   await page.keyboard.press("Tab");
   const skip = page.getByRole("link", { name: "Skip to main content" });
@@ -145,4 +146,30 @@ test("reduced motion keeps content visible and disables scroll animation", async
     serviceAnimation: getComputedStyle(document.querySelector("#services svg")!).animationName,
   }));
   expect(styles).toEqual({ heroFilter: "none", processAnimation: "none", serviceAnimation: "none" });
+});
+
+test("mobile contact actions and fixed menu keep their destinations and hit areas", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const menu = page.getByRole("button", { name: "Open menu" });
+  for (const section of ["#top", "#services", "#contact"]) {
+    await page.locator(section).scrollIntoViewIfNeeded();
+    const box = await menu.boundingBox();
+    expect(box).not.toBeNull();
+    expect(box!.x).toBeCloseTo(330, 0);
+    expect(box!.y).toBeCloseTo(16, 0);
+    expect(box!.width).toBeGreaterThanOrEqual(44);
+    expect(box!.height).toBeGreaterThanOrEqual(44);
+  }
+  const links = page.locator("#contact");
+  const whatsapp = links.getByRole("link", { name: "WhatsApp", exact: true });
+  const email = links.getByRole("link", { name: "Email us", exact: true });
+  await expect(whatsapp).toHaveAttribute("href", "https://wa.me/966581420556?text=Hello%20Briskfold%2C%20I%20would%20like%20to%20discuss%20a%20project.");
+  await expect(email).toHaveAttribute("href", "mailto:briskfold@gmail.com");
+  await expect(whatsapp.locator("svg")).toBeVisible();
+  await expect(email.locator("svg")).toBeVisible();
+  await expect(page.locator("#contact")).not.toContainText("+966 58 142 0556");
+  await expect(page.locator("#contact")).not.toContainText("briskfold@gmail.com");
+  await expect(whatsapp).toHaveCSS("min-height", "52px");
+  await expect(email).toHaveCSS("min-height", "52px");
 });

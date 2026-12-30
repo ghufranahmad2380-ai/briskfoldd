@@ -105,3 +105,17 @@
 
 .project { gap:clamp(25px,3vw,54px); }
 @media(max-width:767px) { .project,.demoTeaser { padding-block:42px 50px; } .copy h3,.demoCopy h3 { font-size:clamp(2rem,8.5vw,2.6rem); } }
+.demoButton, .demoButton:hover { background:var(--color-deep); box-shadow:var(--clay-deep-shadow); transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+.demoButton:hover { box-shadow:var(--clay-deep-hover-shadow); }
+.demoButton:active { box-shadow:var(--clay-deep-pressed-shadow); }
+
+/* Let the project imagery lead the editorial layout. */
+.heading h2 { font-size:clamp(4rem,6.5vw,6.5rem); }
+.project { grid-template-columns:minmax(0,1.4fr) minmax(0,.78fr); padding-block:clamp(76px,7vw,112px); }
+.project.concept { grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr); }
+.reverse { grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr) !important; }
+.copy,.demoCopy { padding:0; background:none; border:0; border-radius:0; box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none; }
+@media(max-width:767px) {
+  .heading h2 { font-size:clamp(2.75rem,11vw,4rem); }
+  .project,.project.featured,.project.concept,.reverse { padding-block:50px 58px; }
+}

@@ -77,3 +77,46 @@
   transition:transform .25s;
 }
 .submit:hover::after { transform:translate(2px,-2px); }
+.submit, .submit:hover { background:var(--color-deep); box-shadow:var(--clay-deep-shadow); transition:transform .22s ease, box-shadow .22s ease; }
+.submit:hover:not(:disabled) { box-shadow:var(--clay-deep-hover-shadow); }
+.submit:active:not(:disabled) { box-shadow:var(--clay-deep-pressed-shadow); }
+.followUpActions a:first-child { border-radius:11px; box-shadow:var(--clay-deep-shadow); transition:transform .22s ease, box-shadow .22s ease; }
+.followUpActions a:first-child:hover { transform:translateY(-2px); box-shadow:var(--clay-deep-hover-shadow); }
+.followUpActions a:first-child:active { transform:translateY(1px); box-shadow:var(--clay-deep-pressed-shadow); }
+.followUpActions button { padding-inline:12px; border:1px solid var(--color-paper-shadow); border-radius:11px; background:var(--color-ivory); box-shadow:var(--clay-light-shadow); text-decoration:none; transition:transform .22s ease, box-shadow .22s ease; }
+.followUpActions button:hover { transform:translateY(-2px); box-shadow:var(--clay-light-hover-shadow); }
+.followUpActions button:active { transform:translateY(1px); box-shadow:var(--clay-light-pressed-shadow); }
+.contactLinks div > span { font-size:.83rem; font-weight:700; }
+.contactLinks a { display:inline-flex; width:100%; min-height:50px; align-items:center; gap:11px; padding:11px 14px; border:1px solid var(--color-paper-shadow); border-radius:11px; background:var(--color-ivory); color:var(--color-deep); box-shadow:var(--clay-light-shadow); text-decoration:none; transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+.contactLinks a svg { flex:none; color:var(--color-teal); }
+.contactLinks a:hover { transform:translateY(-2px); border-color:var(--color-teal-light); box-shadow:var(--clay-light-hover-shadow); }
+.contactLinks a:active { transform:translateY(1px) scale(.988); box-shadow:var(--clay-light-pressed-shadow); }
+.followUpActions a { gap:9px; padding:0 14px; border:1px solid var(--color-paper-shadow); border-radius:11px; background:var(--color-ivory); box-shadow:var(--clay-light-shadow); text-decoration:none; transition:transform .22s ease, box-shadow .22s ease; }
+.followUpActions a:first-child { gap:9px; }
+.followUpActions a:hover { transform:translateY(-2px); box-shadow:var(--clay-light-hover-shadow); }
+.followUpActions a:active { transform:translateY(1px); box-shadow:var(--clay-light-pressed-shadow); }
+@media (prefers-reduced-motion: reduce) { .contactLinks a, .followUpActions a, .followUpActions button { transition:none; } }
+
+.invitation { max-width:10ch; font-size:clamp(3rem,4.8vw,5rem); line-height:1.04; }
+.footer { padding-block:clamp(50px,6vw,82px); border-top:2px solid var(--color-gold); }
+.footerWordmark { font-size:clamp(3rem,5vw,5.5rem); }
+@media(max-width:767px) { .invitation { font-size:clamp(2.8rem,11vw,3.6rem); } }
+.contactLinks div { padding:10px; }
+.contactLinks a { justify-content:center; min-height:52px; font-size:1rem; }
+.footerLinks { align-items:center; }
+.footerLinks a:not(:last-child) { display:inline-flex; min-width:138px; min-height:48px; align-items:center; justify-content:center; gap:9px; padding:10px 16px; border:1px solid var(--color-teal-light); border-radius:11px; background:var(--color-teal-light); color:var(--color-deep); box-shadow:var(--clay-dark-shadow); font-size:.9rem; font-weight:700; text-decoration:none; transition:transform .22s ease, box-shadow .22s ease; }
+.footerLinks a:not(:last-child):hover { transform:translateY(-2px); box-shadow:var(--clay-light-hover-shadow); }
+.footerLinks a:not(:last-child):active { transform:translateY(1px) scale(.988); box-shadow:var(--clay-light-pressed-shadow); }
+.footerLinks a:not(:last-child) svg { flex:none; }
+@media(max-width:767px) { .footerLinks { width:100%; align-items:stretch; } .footerLinks a:not(:last-child) { width:100%; } }
+@media(prefers-reduced-motion:reduce) { .footerLinks a:not(:last-child) { transition:none; } }
+
+/* The foreground page reveals this anchored footer as its lower edge passes. */
+.footer { position:sticky; bottom:0; z-index:0; padding-bottom:max(clamp(28px,4vw,56px),env(safe-area-inset-bottom)); }
+.footerInner { display:flex; flex-direction:column; align-items:stretch; gap:clamp(24px,4vw,48px); }
+.footerLinks { align-self:flex-end; }
+.footerWordmark { display:flex; width:fit-content; max-width:100%; overflow:hidden; padding-bottom:.1em; font-size:clamp(4rem,21vw,17rem); line-height:1; white-space:nowrap; }
+.footerWordmark > span { display:inline-block; flex:none; }
+.footerWordmark .footerAccessible { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+@media(max-width:767px) { .footer { padding-top:36px; } .footerInner { gap:22px; } .footerLinks { align-self:stretch; } .footerWordmark { font-size:clamp(3rem,21vw,7rem); } }
+@media(prefers-reduced-motion:reduce) { .footer { position:relative; } }
