@@ -31,8 +31,8 @@ export default function Services() {
           <div className={styles.list}>
             {services.map((service, index) => {
               const open = !enhanced || active === index;
-              return <div key={service.title} className={`${styles.item} ${open ? styles.active : ""}`}>
-                <h3><button type="button" className={styles.trigger} aria-expanded={open} aria-controls={`service-content-${index}`} onClick={() => choose(index)} onKeyDown={(event) => onArrow(event, index)}><span className={styles.number}>0{index + 1}</span><span>{service.title}</span><span className={styles.marker} aria-hidden="true">{open ? "−" : "+"}</span></button></h3>
+              return <div key={service.title} className={`${styles.item} ${open ? styles.active : ""} motion-service-row`}>
+                <h3 className="motion-service-title"><button type="button" className={styles.trigger} aria-expanded={open} aria-controls={`service-content-${index}`} onClick={() => choose(index)} onKeyDown={(event) => onArrow(event, index)}><span className={styles.number}>0{index + 1}</span><span>{service.title}</span><span className={styles.marker} aria-hidden="true">{open ? "−" : "+"}</span></button></h3>
                 <div id={`service-content-${index}`} className={styles.content} aria-hidden={enhanced && !open}><div className={styles.contentInner}>
                   <p>{service.description}</p><p className={styles.suitable}><strong>Best for</strong> {service.suitable}</p>
                 </div></div>

@@ -35,12 +35,12 @@ test("navigation and portfolio classification remain accurate", async ({ page })
   await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
   const menu = page.getByRole("button", { name: "Open menu" });
   await menu.click();
-  await expect(page.getByRole("navigation", { name: "Mobile navigation" })).toBeVisible();
+  await expect(page.getByRole("dialog", { name: "Site navigation" })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(menu).toBeFocused();
   await menu.click();
-  await page.getByRole("navigation", { name: "Mobile navigation" }).getByRole("link", { name: "Work" }).click();
-  await expect(page.getByRole("navigation", { name: "Mobile navigation" })).toBeHidden();
+  await page.getByRole("navigation", { name: "Full screen navigation" }).getByRole("link", { name: /Selected Work/ }).click();
+  await expect(page.getByRole("dialog", { name: "Site navigation" })).toBeHidden();
   expect(new URL(page.url()).hash).toBe("#work");
   const work = page.locator("#work");
   await expect(work.locator("article").first().getByRole("heading", { name: "Tasty Broasted" })).toBeVisible();

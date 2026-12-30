@@ -122,7 +122,7 @@ export default function Contact() {
   return (
       <section id="contact" className={styles.section} aria-labelledby="contact-title">
         <div className={styles.inner}>
-          <div className={styles.intro}>
+          <div className={`${styles.intro} motion-contact-item`}>
             <h2 id="contact-title">Contact</h2>
             <p className={styles.invitation}>Tell me about your project.</p>
             <p className={styles.explanation}>Share a few details and I&apos;ll reply so we can discuss scope and next steps.</p>
@@ -136,7 +136,7 @@ export default function Contact() {
             <noscript>Use the email or WhatsApp link to get in touch when JavaScript is off.</noscript>
             <fieldset disabled={!ready || status === "sending" || status === "success"}>
               <legend className={styles.formTitle}>Project enquiry</legend>
-              <div className={styles.fields}>
+              <div className={`${styles.fields} motion-form-fields`}>
                 <div className={styles.field}>
                   <label htmlFor="contact-name">Name <span aria-hidden="true">*</span></label>
                   <input id="contact-name" name="name" autoComplete="name" required maxLength={120} value={values.name} onChange={(event) => updateField("name", event.target.value)} aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? "contact-name-error" : undefined} />

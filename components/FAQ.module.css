@@ -13,10 +13,12 @@
 .groupHeading::after { display: block; width: 32px; height: 2px; margin-top: 13px; background: var(--color-gold); content: ""; }
 .item { border-top: 1px solid rgba(248, 245, 239, .28); }
 .item:last-child { border-bottom: 1px solid rgba(248, 245, 239, .28); }
+.item:hover, .item.open { background: var(--glass-dark); box-shadow: inset 0 1px 0 rgba(248,245,239,.07); }
 .item h4 { margin: 0; }
 .item button { display: flex; width: 100%; min-height: 66px; align-items: center; justify-content: space-between; gap: 24px; padding: 15px 0; border: 0; background: transparent; color: inherit; font-family: var(--font-sans); font-size: 1rem; font-weight: 700; line-height: 1.45; text-align: left; }
 .item button:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 4px; }
-.icon { flex: none; width: 28px; color: var(--color-gold); font-size: 1.7rem; font-weight: 400; line-height: 1; text-align: center; }
+.icon { flex: none; width: 28px; color: var(--color-gold); font-size: 1.7rem; font-weight: 400; line-height: 1; text-align: center; transition: transform .25s ease; }
+.item button:hover .icon { transform: rotate(90deg); }
 .answer { display: grid; grid-template-rows: 1fr; opacity: 1; transition: grid-template-rows .35s ease, opacity .25s ease; }
 .answerInner { min-height: 0; overflow: hidden; }
 .answer p { max-width: 57ch; margin: 0; padding: 0 46px 24px 0; font-size: .98rem; line-height: 1.7; }
@@ -35,5 +37,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .answer { transition: none; }
+  .answer, .icon { transition: none; }
 }

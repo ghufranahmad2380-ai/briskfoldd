@@ -18,9 +18,9 @@ for (const width of [360, 768, 1440]) {
     if (width === 360) {
       const menu = page.getByRole("button", { name: "Open menu" });
       await menu.click();
-      await expect(page.getByRole("navigation", { name: "Mobile navigation" })).toBeVisible();
+      await expect(page.getByRole("dialog", { name: "Site navigation" })).toBeVisible();
       await page.keyboard.press("Escape");
-      await expect(page.getByRole("navigation", { name: "Mobile navigation" })).toBeHidden();
+      await expect(page.getByRole("dialog", { name: "Site navigation" })).toBeHidden();
     }
     await page.waitForTimeout(2200);
     await page.screenshot({ path: `test-results/hero-${width}.png`, fullPage: true });
@@ -218,9 +218,9 @@ for (const [width, height] of [[360, 800], [390, 844], [430, 932], [768, 1024], 
       const menu = page.getByRole("button", { name: "Open menu" });
       await menu.focus();
       await page.keyboard.press("Enter");
-      await expect(page.getByRole("navigation", { name: "Mobile navigation" })).toBeVisible();
+      await expect(page.getByRole("dialog", { name: "Site navigation" })).toBeVisible();
       await page.keyboard.press("Escape");
-      await expect(page.getByRole("navigation", { name: "Mobile navigation" })).toBeHidden();
+      await expect(page.getByRole("dialog", { name: "Site navigation" })).toBeHidden();
       await expect(menu).toBeFocused();
     }
     if (width < 768) await page.screenshot({ path: `test-results/hero-${width}x${height}.png`, fullPage: true });

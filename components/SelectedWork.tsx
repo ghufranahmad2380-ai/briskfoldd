@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useEffect, useRef, useState } from "react";
+import { Fragment, useRef, useState } from "react";
 import Image from "next/image";
 import dynamic from "next/dynamic";
 import styles from "./SelectedWork.module.css";
@@ -9,7 +9,6 @@ import { projects } from "./projects";
 const EnquiryDemo = dynamic(() => import("./EnquiryDemo"), { loading: () => <p>Opening the demo…</p> });
 
 export default function SelectedWork() {
-  const sectionRef = useRef<HTMLElement>(null);
   const demoButtonRef = useRef<HTMLButtonElement>(null);
   const [demoOpen, setDemoOpen] = useState(false);
 
@@ -18,29 +17,8 @@ export default function SelectedWork() {
     requestAnimationFrame(() => demoButtonRef.current?.focus());
   }
 
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !sectionRef.current || !("IntersectionObserver" in window)) return;
-
-    const cards = sectionRef.current.querySelectorAll<HTMLElement>(`.${styles.project}`);
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.classList.add(styles.visible);
-        observer.unobserve(entry.target);
-      }
-    }, { threshold: 0.08, rootMargin: "0px 0px -32px 0px" });
-
-    cards.forEach((card) => {
-      card.classList.add(styles.pending);
-      observer.observe(card);
-    });
-
-    const fallback = window.setTimeout(() => cards.forEach((card) => card.classList.add(styles.visible)), 1800);
-    return () => { window.clearTimeout(fallback); observer.disconnect(); };
-  }, []);
-
   return (
-    <section id="work" ref={sectionRef} className={styles.section} aria-labelledby="work-title">
+    <section id="work" className={styles.section} aria-labelledby="work-title">
       <div className={styles.inner}>
         <div className={styles.heading}>
           <h2 id="work-title">Selected work</h2>
@@ -66,7 +44,7 @@ export default function SelectedWork() {
                   <div><dt>Design decision</dt><dd>{project.decision}</dd></div>
                   <div><dt>Functional solution</dt><dd>{project.solution}</dd></div>
                 </dl>
-                <div className={styles.actions}>
+                <div className={`${styles.actions} motion-actions`}>
                   <a className={styles.visit} href={`/work/${project.image}`}>Read the case study<span className="sr-only"> for {project.name}</span></a>
                   <a className={styles.visit} href={project.url} target="_blank" rel="noopener noreferrer">{project.action}<span className="sr-only"> for {project.name} (opens in a new tab)</span>
                     <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M3 13 13 3M4 3h9v9" /></svg>
@@ -84,7 +62,7 @@ export default function SelectedWork() {
                 <p className={styles.classification}>Interactive concept · Sample data</p>
                 <h3 id="demo-title">Enquiry Tracker</h3>
                 <p className={styles.description}>Which enquiries still need a reply? Try moving a request from New to Follow-up and watch the list and totals change.</p>
-                <div className={styles.actions}>
+                <div className={`${styles.actions} motion-actions`}>
                   <button ref={demoButtonRef} type="button" className={styles.demoButton} aria-expanded={demoOpen} aria-controls={demoOpen ? "enquiry-demo" : undefined} onClick={() => demoOpen ? closeDemo() : setDemoOpen(true)}>{demoOpen ? "Close the demo" : "Try the demo"} <span aria-hidden="true">{demoOpen ? "×" : "→"}</span></button>
                   <a className={styles.visit} href="/work/enquiry-tracker">Open full tracker<span className="sr-only"> demo</span></a>
                 </div>

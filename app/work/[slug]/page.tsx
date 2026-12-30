@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import Footer from "@/components/Footer";
+import MotionDirector from "@/components/MotionDirector";
 import EnquiryDemo from "@/components/EnquiryDemo";
 import StructuredData from "@/components/StructuredData";
 import { absoluteUrl, publicPage, siteName, siteUrl } from "../../site";
@@ -32,6 +33,7 @@ export default async function WorkPage({ params }: Props) {
 
   return (
     <>
+      <MotionDirector />
       <StructuredData nodes={[
         {
           "@type": "CreativeWork", name: work.name, url, description: work.summary,
@@ -54,6 +56,7 @@ export default async function WorkPage({ params }: Props) {
             <a href="/#work">All work</a>
             <a href="/#contact">Contact</a>
           </nav>
+          <span data-menu-slot className="navigation-slot" />
         </header>
         <main id="project" tabIndex={-1}>
           <div className={styles.intro}>

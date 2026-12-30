@@ -13,8 +13,11 @@
 .media { position: relative; min-width: 0; padding: 0 32px 124px 0; }
 .media.phoneLeft { padding: 0 0 124px 32px; }
 .concept .media { max-width: 590px; }
-.desktopFrame { overflow: hidden; border: 1px solid rgba(16, 30, 53, .24); background: var(--color-deep); box-shadow: 0 14px 32px rgba(16, 30, 53, .1); }
+.desktopFrame { overflow: hidden; border: 1px solid var(--glass-border-light); background: var(--color-deep); box-shadow: var(--glass-shadow-light), 0 0 0 5px rgba(248,245,239,.3); }
 .desktopImage { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; }
+.desktopImage, .phoneImage { transition: transform .5s cubic-bezier(.2,.75,.2,1); }
+.media:hover .desktopImage { transform: scale(1.018); }
+.media:hover .phoneImage { transform: scale(1.025); }
 .phoneFrame { position: absolute; right: 0; bottom: 0; width: clamp(120px, 11vw, 140px); padding: 4px; overflow: hidden; border: 4px solid var(--color-deep); border-radius: 21px; background: var(--color-deep); box-shadow: 0 12px 28px rgba(16, 30, 53, .2); }
 .phoneLeft .phoneFrame { right: auto; left: 0; }
 .phoneImage { display: block; width: 100%; height: auto; aspect-ratio: 195 / 422; border-radius: 12px; }
@@ -37,7 +40,9 @@
 .enquiry:hover span { transform: translateX(3px); }
 .visit:focus-visible, .enquiry:focus-visible { outline: 2px solid var(--color-teal); outline-offset: 5px; }
 .demoTeaser { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr); align-items: center; gap: 32px clamp(36px, 5vw, 76px); padding: 58px 0 64px; border-bottom: 1px solid rgba(16, 30, 53, .28); }
-.demoPreview { min-width: 0; border: 1px solid var(--color-deep); background: var(--color-ivory); box-shadow: 0 14px 32px rgba(16, 30, 53, .1); }
+.demoPreview { min-width: 0; border: 1px solid var(--glass-border-light); background: var(--glass-light); box-shadow: var(--glass-shadow-light); backdrop-filter: blur(var(--glass-blur)); -webkit-backdrop-filter: blur(var(--glass-blur)); }
+.caseNotes { background: rgba(248,245,239,.22); }
+.visit:hover, .enquiry:hover { color: var(--color-teal); }
 .previewBar { display: flex; justify-content: space-between; gap: 16px; padding: 18px 22px; background: var(--color-deep); color: var(--color-ivory); font-size: .85rem; font-weight: 700; }
 .previewBar span:last-child { color: var(--color-teal-light); font-size: .77rem; font-weight: 400; }
 .previewCounts { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid rgba(16, 30, 53, .2); }
@@ -84,4 +89,4 @@
   .previewRows div { gap: 8px; font-size: .68rem; }
   .demoCopy h3 { font-size: clamp(2.25rem, 9vw, 3rem); }
 }
-@media (prefers-reduced-motion: reduce) { .visit svg, .enquiry span { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .visit svg, .enquiry span, .desktopImage, .phoneImage { transition: none; } }
