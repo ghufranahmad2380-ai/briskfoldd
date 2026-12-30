@@ -85,14 +85,14 @@ for (const [width, height] of [[1920, 940], [1440, 900], [1366, 650]]) {
           range.selectNodeContents(node);
           return [...range.getClientRects()].map((rect) => rect.right);
         })),
-        buttonBottoms: [...document.querySelectorAll(".hero-reveal a")].map((link) => link.getBoundingClientRect().bottom),
+        buttonBottoms: [...document.querySelectorAll(".venom-slot, .hero-reveal .secondary-link")].map((link) => link.getBoundingClientRect().bottom),
       };
     });
     expect(layout.lines).toBeLessThanOrEqual(4);
     expect(layout.heroBottom).toBeLessThanOrEqual(height);
-    expect(layout.headerHeight).toBe(80);
+    expect(layout.headerHeight).toBe(62);
     expect(layout.heroHeight).toBe(height - 80);
-    expect(layout.copyWidth).toBeCloseTo(Math.min(width * 0.46, 760), 0);
+    expect(layout.copyWidth).toBeCloseTo(Math.min(width * .43, 540), 0);
     expect(layout.textRight).toBeLessThan(layout.imageLeft + layout.imageWidth * 0.44);
     expect(layout.buttonBottoms).toHaveLength(2);
     for (const bottom of layout.buttonBottoms) expect(bottom).toBeLessThanOrEqual(height);
@@ -103,7 +103,7 @@ for (const [width, height] of [[360, 800], [390, 844], [430, 932], [768, 1024], 
   test(String(width) + "×" + String(height) + " final hero layout", async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.goto("/");
-    if (width < 768) await page.waitForTimeout(2200);
+    await page.waitForFunction(() => sessionStorage.getItem("briskfold-kinetic-played") === "1" && !document.querySelector(".kinetic-field"), undefined, { timeout: 8000 });
     const result = await page.evaluate(() => {
       const header = document.querySelector(".site-header")!.getBoundingClientRect();
       const hero = document.querySelector(".hero-content")!.getBoundingClientRect();
@@ -146,7 +146,7 @@ for (const [width, height] of [[360, 800], [390, 844], [430, 932], [768, 1024], 
         textRight,
         lineHeights: [...document.querySelectorAll(".headline-line")].map((line) => line.getBoundingClientRect().height),
         lineHeight: parseFloat(getComputedStyle(heading).lineHeight),
-        buttons: [...document.querySelectorAll(".hero-reveal a")].map((link) => link.getBoundingClientRect().toJSON()),
+        buttons: [...document.querySelectorAll(".venom-slot, .hero-reveal .secondary-link")].map((link) => link.getBoundingClientRect().toJSON()),
         firstMark: point(750, 350),
         boat: point(1300, 460),
         lastMark: point(1490, 550),
@@ -155,20 +155,20 @@ for (const [width, height] of [[360, 800], [390, 844], [430, 932], [768, 1024], 
     expect(result.overflowX).toBeLessThanOrEqual(0);
     expect(result.buttons).toHaveLength(2);
     if (width < 768) {
-      expect(result.header.height).toBe(68);
+      expect(result.header.height).toBe(56);
       expect(result.hero.top).toBe(68);
       expect(result.hero.height).toBeGreaterThan(0);
-      expect(result.headlineTop - result.header.bottom).toBe(32);
-      expect(result.copyLeft).toBe(24);
-      expect(result.headingSize).toBeCloseTo(Math.min(56, Math.max(36, width * .105)), 1);
+      expect(result.headlineTop - result.header.bottom).toBe(40);
+      expect(result.copyLeft).toBe(28);
+      expect(result.headingSize).toBeCloseTo(Math.min(56, Math.max(33.6, width * .0985)), 1);
       expect(result.lineHeight).toBeCloseTo(result.headingSize * 1.04, 1);
       expect(result.headingWrap).toBe("balance");
       expect(result.supportingSize).toBe(18);
-      expect(result.buttons[0].width).toBe(width - 48);
-      expect(result.buttons[0].height).toBeCloseTo(52, 1);
-      expect(result.buttons[1].height).toBeGreaterThanOrEqual(44);
+      expect(result.buttons[0].width).toBe(width - 56);
+      expect(result.buttons[0].height).toBeCloseTo(50, 1);
+      expect(result.buttons[1].height).toBe(46);
       expect((result.buttons[1].left + result.buttons[1].right) / 2).toBeCloseTo(width / 2, 0);
-      expect(result.art.top - result.buttons[1].bottom).toBeCloseTo(32, 1);
+      expect(result.art.top - result.buttons[1].bottom).toBeCloseTo(44, 1);
       expect(result.art.width).toBe(width);
       expect(result.art.height).toBe(Math.min(width, 440));
       expect(result.imageSource).toContain("hero-mobile.png");
@@ -184,7 +184,7 @@ for (const [width, height] of [[360, 800], [390, 844], [430, 932], [768, 1024], 
       expect(boat).toBeLessThan(rightCorner);
       expect(Math.abs((leftCorner + rightCorner) / 2 - width / 2)).toBeLessThan(2);
     } else {
-      expect(result.header.height).toBe(80);
+      expect(result.header.height).toBe(width >= 1100 ? 62 : 58);
       expect(result.hero.top).toBe(80);
       if (width >= 1100) {
         expect(result.hero.height).toBe(height - 80);
@@ -214,7 +214,7 @@ for (const [width, height] of [[360, 800], [390, 844], [430, 932], [768, 1024], 
       expect(result.textRight).toBeLessThan(result.firstMark.x);
     } else {
       expect(result.art.top).toBeGreaterThanOrEqual(result.hero.bottom);
-      await page.waitForLoadState("networkidle");
+      await expect(page.getByRole("button", { name: "Open menu" })).toBeVisible();
       const menu = page.getByRole("button", { name: "Open menu" });
       await menu.focus();
       await page.keyboard.press("Enter");

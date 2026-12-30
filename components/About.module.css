@@ -37,3 +37,11 @@
  .mobileWork { display: flex; justify-content: flex-start; margin-top: 25px; padding-top: 20px; border-top: 1px solid rgba(16,30,53,.28); }
 }
 @media (prefers-reduced-motion: reduce) { .workLink svg { transition: none; } }
+
+/* Frosted glass */
+.section { background-image:var(--frost-paper); }
+.statementArea { background:var(--frost); border:var(--frost-edge); border-radius:20px; box-shadow:var(--frost-shadow); -webkit-backdrop-filter:blur(19px); backdrop-filter:blur(19px); padding:clamp(20px,2.8vw,40px); }
+@media(max-width:710px) {
+  .statementArea > figure { background:var(--frost); border:var(--frost-edge); border-radius:20px; box-shadow:var(--frost-shadow); padding:12px; }
+}
+@media(max-width:370px) { .statementArea > figure { padding-inline:6px; } }

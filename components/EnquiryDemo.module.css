@@ -13,7 +13,7 @@
 .filters { display: flex; gap: 4px; flex-wrap: wrap; padding: 0 32px; border-bottom: 1px solid rgba(16,30,53,.22); }
 .filters button { display: inline-flex; flex: none; min-height: 48px; align-items: center; gap: 9px; padding: 10px 12px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--color-deep); font: inherit; font-size: .86rem; font-weight: 700; }
 .filters button[aria-pressed="true"] { border-color: var(--color-teal); color: var(--color-teal); }
-.reset, .filters button, .statusControl select { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.reset, .filters button, .statusControl select { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
 .filters button:hover, .filters button[aria-pressed="true"] { background: var(--glass-light); }
 .filters span { font-size: .76rem; font-weight: 400; }
 .announcement { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -56,3 +56,8 @@
  .row { grid-template-columns: minmax(0, 1fr); gap: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { .panel *, .panel *::before, .panel *::after { scroll-behavior: auto; transition: none; } }
+
+/* Frosted glass */
+.panel { background:var(--frost); border:var(--frost-edge); border-radius:20px; box-shadow:var(--frost-shadow); -webkit-backdrop-filter:blur(19px); backdrop-filter:blur(19px); }
+.filters button { border-radius:13px; }
+.filters button[aria-pressed="true"] { min-height:50px; gap:14px; background:var(--action-face); color:var(--color-ivory); box-shadow:var(--action-shadow); border:1px solid var(--color-deep); border-radius:13px; transition:transform .23s ease; }

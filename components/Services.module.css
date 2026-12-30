@@ -40,3 +40,22 @@
  .visual { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .content, .item, .marker { transition: none; } .visual svg { animation: none; } }
+
+/* Frosted glass */
+.section { background-image:var(--frost-navy); }
+.list { border:none; }
+.item, .item:hover, .item.active {
+  margin:0 0 13px; padding-inline:clamp(12px,1.55vw,23px); border:1px solid rgb(248 245 239 / .21); border-radius:20px;
+  background:var(--frost-dark); box-shadow:var(--frost-dark-shadow); -webkit-backdrop-filter:blur(19px); backdrop-filter:blur(19px);
+}
+.item:hover { background-color:rgb(248 245 239 / .055); }
+.item.active { border-color:rgb(184 216 210 / .48); }
+.marker { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:50%; line-height:1; }
+.active .marker { background:var(--color-gold); color:var(--color-deep); }
+.trigger { font-size:clamp(1.6rem,2.36vw,2.35rem); grid-template-columns:27px minmax(0,1fr) 30px; gap:14px; }
+.contentInner { padding-left:41px; }
+.visual { overflow:hidden; border-radius:20px; box-shadow:var(--frost-dark-shadow); }
+@media(max-width:767px) {
+  .trigger { font-size:clamp(1.2rem,5.5vw,1.85rem); grid-template-columns:19px minmax(0,1fr) 28px; gap:10px; min-height:73px; overflow-wrap:anywhere; }
+  .contentInner { padding-left:0; }
+}

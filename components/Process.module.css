@@ -47,3 +47,7 @@
   .detail { margin-top: 14px; font-size: .94rem; }
   .note { max-width: 39ch; margin: 35px 0 0; font-size: .875rem; }
 }
+
+/* Frosted glass */
+.section { background-image:var(--frost-navy); }
+.number { border-radius:20px; box-shadow:var(--frost-dark-shadow); }

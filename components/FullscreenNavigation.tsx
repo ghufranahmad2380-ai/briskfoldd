@@ -69,15 +69,20 @@ export default function FullscreenNavigation() {
     return () => { window.removeEventListener("scroll", update); cancelAnimationFrame(frame); };
   }, [pathname, visible]);
 
+  // Restore focus after the modal effect releases inert on the page.
+  const focusAfterClose = useRef<HTMLElement | null>(null);
   const restore = useCallback((focusDestination: boolean) => {
+    focusAfterClose.current = focusDestination ? destinationFocus.current : trigger.current;
+    destinationFocus.current = null;
     setExpanded(false);
     setVisible(false);
-    requestAnimationFrame(() => {
-      if (focusDestination) destinationFocus.current?.focus({ preventScroll: true });
-      else trigger.current?.focus({ preventScroll: true });
-      destinationFocus.current = null;
-    });
   }, []);
+
+  useEffect(() => {
+    if (visible || !focusAfterClose.current) return;
+    focusAfterClose.current.focus({ preventScroll: true });
+    focusAfterClose.current = null;
+  }, [visible]);
 
   const close = useCallback((focusDestination = false) => {
     if (!visible) return;

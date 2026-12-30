@@ -29,3 +29,7 @@
 @media (max-width: 710px) { .root { margin-top: 26px; } }
 @media (max-width: 340px) { .figureLinks button { font-size: 12px; } .projectTitle { font-size: 14px; } }
 @media (prefers-reduced-motion: reduce) { .image { animation: none; } }
+
+/* Frosted glass */
+.devices button,.figureLinks button { border-radius:11px; }
+.platen { border-radius:16px; overflow:hidden; }

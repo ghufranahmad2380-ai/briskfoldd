@@ -7,7 +7,10 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test:viewport": "playwright test"
+    "test:viewport": "playwright test",
+    "predev": "node scripts/prepare-venom.mjs",
+    "prebuild": "node scripts/prepare-venom.mjs",
+    "pretypecheck": "node scripts/prepare-venom.mjs"
   },
   "dependencies": {
     "@gsap/react": "2.1.2",

@@ -52,10 +52,6 @@ export default async function WorkPage({ params }: Props) {
         <a className="skip-link" href="#project">Skip to project</a>
         <header className={styles.header}>
           <a className={styles.wordmark} href="/">Briskfold</a>
-          <nav aria-label="Project navigation">
-            <a href="/#work">All work</a>
-            <a href="/#contact">Contact</a>
-          </nav>
           <span data-menu-slot className="navigation-slot" />
         </header>
         <main id="project" tabIndex={-1}>
@@ -66,7 +62,7 @@ export default async function WorkPage({ params }: Props) {
             </div>
             <div className={styles.summary}>
               <p>{work.summary}</p>
-              {project && <a className={styles.link} href={project.url}>{project.action} <span aria-hidden="true">→</span></a>}
+              {project && <a className={styles.link} href={project.url}>{project.action}</a>}
             </div>
           </div>
           {project ? (

@@ -22,21 +22,15 @@ test("About comparison supports mode switching, dragging, and keyboard control",
   await expect(slider).toHaveValue("48");
 });
 
-test("primary CTA remains a working link with pointer motion enabled", async ({ page }) => {
+test("header has no bar and the Venom CTA is a working link", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
+  await expect(page.locator(".desktop-nav")).toHaveCount(0);
+  await expect(page.locator(".site-header")).toHaveCSS("backdrop-filter", "none");
+  await expect(page.getByRole("button", { name: "Open menu" })).toBeVisible();
   const cta = page.getByRole("link", { name: "Start a project" });
   await expect(cta).toHaveAttribute("href", "#contact");
-  await expect(cta.locator("..")).toHaveCSS("transform", "none");
-  const before = await cta.boundingBox();
-  if (!before) throw new Error("The primary CTA is not visible");
-  await page.mouse.move(before.x + before.width + 8, before.y + before.height / 2);
-  await page.waitForTimeout(260);
-  await expect(cta.locator("canvas")).toBeVisible();
-  const canvasSize = await cta.locator("canvas").evaluate((element) => ({ width: (element as HTMLCanvasElement).width, height: (element as HTMLCanvasElement).height }));
-  expect(canvasSize.width).toBeGreaterThan(before.width);
-  expect(canvasSize.height).toBeGreaterThan(before.height);
-  const after = await cta.boundingBox();
-  expect(after).toEqual(before);
+  await expect(cta).toBeVisible();
   await cta.click();
   await expect(page).toHaveURL(/#contact$/);
 });

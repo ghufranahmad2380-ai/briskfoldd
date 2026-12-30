@@ -40,7 +40,7 @@
 .enquiry:hover span { transform: translateX(3px); }
 .visit:focus-visible, .enquiry:focus-visible { outline: 2px solid var(--color-teal); outline-offset: 5px; }
 .demoTeaser { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr); align-items: center; gap: 32px clamp(36px, 5vw, 76px); padding: 58px 0 64px; border-bottom: 1px solid rgba(16, 30, 53, .28); }
-.demoPreview { min-width: 0; border: 1px solid var(--glass-border-light); background: var(--glass-light); box-shadow: var(--glass-shadow-light); backdrop-filter: blur(var(--glass-blur)); -webkit-backdrop-filter: blur(var(--glass-blur)); }
+.demoPreview { min-width: 0; border: 1px solid var(--glass-border-light); background: var(--glass-light); box-shadow: var(--glass-shadow-light); -webkit-backdrop-filter: blur(var(--glass-blur)); backdrop-filter: blur(var(--glass-blur)); }
 .caseNotes { background: rgba(248,245,239,.22); }
 .visit:hover, .enquiry:hover { color: var(--color-teal); }
 .previewBar { display: flex; justify-content: space-between; gap: 16px; padding: 18px 22px; background: var(--color-deep); color: var(--color-ivory); font-size: .85rem; font-weight: 700; }
@@ -90,3 +90,18 @@
   .demoCopy h3 { font-size: clamp(2.25rem, 9vw, 3rem); }
 }
 @media (prefers-reduced-motion: reduce) { .visit svg, .enquiry span, .desktopImage, .phoneImage { transition: none; } }
+
+/* Frosted glass */
+.section { background-image:var(--frost-paper); }
+.copy,.demoCopy { padding:clamp(18px,2vw,32px); background:var(--frost); border:var(--frost-edge); border-radius:20px; box-shadow:var(--frost-shadow); -webkit-backdrop-filter:blur(19px); backdrop-filter:blur(19px); }
+.desktopFrame { padding:clamp(5px,1.1vw,16px); background:var(--frost); border:var(--frost-edge); border-radius:20px; box-shadow:var(--frost-shadow); }
+.desktopImage { border-radius:10px; }
+.phoneFrame { border-color:var(--color-ivory); background:var(--color-ivory); }
+.demoPreview { background:var(--frost); border:var(--frost-edge); border-radius:20px; box-shadow:var(--frost-shadow); -webkit-backdrop-filter:blur(19px); backdrop-filter:blur(19px); }
+.actions { column-gap:19px; }
+.demoButton, .demoButton:hover { min-height:50px; gap:14px; background:var(--action-face); color:var(--color-ivory); box-shadow:var(--action-shadow); border:1px solid var(--color-deep); border-radius:13px; transition:transform .23s ease; }
+.demoButton:hover { transform:translateY(-2px); }
+.demoButton:active { transform:translateY(1px) scale(.986); }
+
+.project { gap:clamp(25px,3vw,54px); }
+@media(max-width:767px) { .project,.demoTeaser { padding-block:42px 50px; } .copy h3,.demoCopy h3 { font-size:clamp(2rem,8.5vw,2.6rem); } }
