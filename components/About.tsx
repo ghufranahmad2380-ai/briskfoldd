@@ -7,7 +7,7 @@ export default function About() {
         <h2 id="about-title" className={styles.heading}>About Briskfold</h2>
         <div className={styles.layout}>
           <div className={styles.statementArea}>
-            <p className={styles.statement}>A small studio. A clear way of working.</p>
+            <h3 className={styles.statement}>An independent digital studio.</h3>
             <svg className={styles.illustration} viewBox="0 0 420 270" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
               <defs><pattern id="about-print-dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="var(--color-deep)" opacity=".4" /></pattern></defs>
               <path d="M38 29h275v204H38z" fill="var(--color-ivory)" stroke="var(--color-deep)" strokeWidth="2" />
@@ -22,9 +22,11 @@ export default function About() {
             </svg>
           </div>
           <div className={styles.details}>
-            <h3>A note from Ghufran</h3>
-            <p>I&apos;m Ghufran, founder of Briskfold. I design and build the websites and tools you see here. My first question is usually about a task. What should a customer be able to do on your site? What does your team still handle by hand? Your answers shape the plan. You’ll see a design before I build it and try a working version before launch.</p>
-            <div className={styles.principles}><span>Clear before clever.</span><span>Honest scope.</span><span>Built for real screens.</span></div>
+            <p>At Briskfold, we work directly with founders and business owners to design and develop websites, web applications and custom software.</p>
+            <p>Much of what makes a business distinctive is easy to recognise in person and harder to convey online. It might be the atmosphere of a space, the care behind a service or the way an expert explains a difficult choice. We take time to understand those qualities and let them guide the words, imagery and layout of each website.</p>
+            <p>For businesses serving customers in Arabic and English, we design for both languages from the outset. We pair Arabic and Latin typefaces, adjust line spacing for each script and plan how the navigation changes when the reading direction reverses.</p>
+            <p>When we build software, we look at the same task from different perspectives. In a customer portal, someone waiting for a reply wants to know when to expect one. The team handling enquiries needs to see which requests have gone unanswered the longest. Those priorities shape what each person sees first.</p>
+            <p>Clients work with the same person from the first conversation through design, development and launch. We also offer ongoing maintenance and development, so clients can return to a studio that already understands their business when they need to expand a service or introduce a new feature.</p>
           </div>
         </div>
       </div>
