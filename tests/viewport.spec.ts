@@ -99,7 +99,7 @@ for (const [width, height] of [[1920, 940], [1440, 900], [1366, 650]]) {
   });
 }
 
-for (const [width, height] of [[360, 800], [390, 844], [430, 932], [768, 1024], [1366, 650], [1920, 940]]) {
+for (const [width, height] of [[360, 800], [390, 844], [430, 932], [768, 1024], [820, 1180], [1024, 768], [1099, 800], [1100, 900], [1366, 650], [1920, 940], [1920, 1080]]) {
   test(String(width) + "×" + String(height) + " final hero layout", async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.goto("/");
@@ -120,11 +120,13 @@ for (const [width, height] of [[360, 800], [390, 844], [430, 932], [768, 1024], 
         range.selectNodeContents(node);
         for (const rect of range.getClientRects()) textRight = Math.max(textRight, rect.right);
       }
-      const scale = Math.max(image.width / 1672, image.height / 941);
-      const cropX = Math.max(0, 1672 * scale - image.width) * (innerWidth < 1100 ? 0.5 : 0.55);
-      const cropY = Math.max(0, 941 * scale - image.height) * (innerWidth < 1100 ? 0.46 : 0.5);
+      const square = innerWidth < 1100;
+      const sourceWidth = square ? 941 : 1672;
+      const scale = Math.max(image.width / sourceWidth, image.height / 941);
+      const cropX = Math.max(0, sourceWidth * scale - image.width) * (innerWidth < 1100 ? 0.5 : 0.55);
+      const cropY = Math.max(0, 941 * scale - image.height) * (square ? 0.49 : 0.5);
       const point = (x: number, y: number) => ({
-        x: image.left + x * scale - cropX,
+        x: image.left + (square ? x - 650 : x) * scale - cropX,
         y: image.top + y * scale - cropY,
       });
       return {
@@ -184,7 +186,14 @@ for (const [width, height] of [[360, 800], [390, 844], [430, 932], [768, 1024], 
     } else {
       expect(result.header.height).toBe(80);
       expect(result.hero.top).toBe(80);
-      expect(result.hero.height).toBe(height - 80);
+      if (width >= 1100) {
+        expect(result.hero.height).toBe(height - 80);
+      } else {
+        expect(result.imageSource).toContain("hero-mobile.png");
+        expect(result.art.top).toBeLessThan(height * 0.65);
+        expect(result.boat.y).toBeLessThan(height);
+        expect(result.hero.bottom - result.buttons[0].bottom).toBeLessThanOrEqual(66);
+      }
       for (const button of result.buttons) {
         expect(button.height).toBeGreaterThanOrEqual(48);
         expect(button.bottom).toBeLessThanOrEqual(height);

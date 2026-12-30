@@ -23,7 +23,7 @@ export default function About() {
           </div>
           <div className={styles.details}>
             <h3>A note from Ghufran</h3>
-            <p>I&apos;m Ghufran, founder of Briskfold. I design and build websites and focused business tools for businesses that want clear, useful digital work. Before I start, I ask what customers need to do and where a team loses time. You will see the design before it is built, try a working version, and know what is included before launch. I value plain language, honest scope and careful work on every screen.</p>
+            <p>I&apos;m Ghufran, founder of Briskfold. I design and build the websites and tools you see here. My first question is usually about a task. What should a customer be able to do on your site? What does your team still handle by hand? Your answers shape the plan. You’ll see a design before I build it and try a working version before launch.</p>
             <div className={styles.principles}><span>Clear before clever.</span><span>Honest scope.</span><span>Built for real screens.</span></div>
           </div>
         </div>

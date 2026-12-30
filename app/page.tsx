@@ -6,7 +6,54 @@ import About from "@/components/About";
 import FAQ from "@/components/FAQ";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import StructuredData from "@/components/StructuredData";
+import { services } from "@/components/services-data";
+import { emailAddress } from "@/components/contactDetails";
+import { workPages } from "./work/projects";
+import { absoluteUrl, homeDescription, homeTitle, publicPage, siteName, siteUrl } from "./site";
+
+export const metadata = publicPage("/", homeTitle, homeDescription, "/hero-background.png",
+  "Briskfold’s illustrated eye framing the sea and an orange sailboat");
+
+const studioId = absoluteUrl("#studio");
+const siteGraph = [
+  {
+    "@type": "Organization", "@id": studioId, name: siteName, url: siteUrl,
+    email: emailAddress, description: homeDescription,
+    founder: { "@type": "Person", name: "Ghufran" },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog", name: "Services",
+      itemListElement: services.map(({ title, description }) => ({
+        "@type": "Offer", itemOffered: { "@type": "Service", name: title, description },
+      })),
+    },
+  },
+  {
+    "@type": "WebSite", "@id": absoluteUrl("#website"), name: siteName, url: siteUrl,
+    publisher: { "@id": studioId }, inLanguage: "en",
+  },
+  {
+    "@type": "ItemList", name: "Selected work",
+    itemListElement: workPages.map(({ slug, name }, i) => ({
+      "@type": "ListItem", position: i + 1, name, url: absoluteUrl(`/work/${slug}`),
+    })),
+  },
+];
 
 export default function Home() {
-  return <><main><Hero /><SelectedWork /><Services /><Process /><About /><FAQ /><Contact /></main><Footer /></>;
+  return (
+    <>
+      <StructuredData nodes={siteGraph} />
+      <main>
+        <Hero />
+        <SelectedWork />
+        <Services />
+        <Process />
+        <About />
+        <FAQ />
+        <Contact />
+      </main>
+      <Footer />
+    </>
+  );
 }

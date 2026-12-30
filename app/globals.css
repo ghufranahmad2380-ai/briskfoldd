@@ -22,7 +22,7 @@ body { margin: 0; background: var(--color-warm-paper); font-family: var(--font-s
 a, button { -webkit-tap-highlight-color: transparent; }
 button { cursor: pointer; }
 .skip-link { position: absolute; z-index: 50; top: 8px; left: 8px; padding: 10px 14px; background: var(--color-deep); color: var(--color-ivory); font-size: .875rem; font-weight: 700; transform: translateY(-150%); }
-.skip-link:focus { transform: none; outline: 2px solid var(--color-gold); outline-offset: 2px; }
+.skip-link:focus { transform: none; outline: 2px solid var(--color-deep); outline-offset: 2px; }
 
 .hero-shell { display: flex; flex-direction: column; }
 .hero-content { flex: none; }
@@ -53,13 +53,18 @@ button { cursor: pointer; }
 .secondary-link:hover::after, .secondary-link:focus-visible::after { transform: scaleX(1); }
 .primary-button { transition: opacity .2s ease; }
 .primary-button:hover { opacity: .85; }
-.menu-toggle:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 4px; }
+.menu-toggle:focus-visible { outline: 2px solid var(--color-deep); outline-offset: 4px; }
 
 @media (min-width: 1100px) {
   .desktop-nav { display: flex; }
   .menu-toggle, .mobile-menu { display: none; }
 }
-@media (min-width: 1600px) {
+/* Cap the crop on tall screens so both orange corners remain in view. */
+@media (min-width: 1100px) {
+  .hero-art-image { align-self: center; max-height: calc(46vw + 140px); }
+  .hero-copy > :is(.hero-rule, p) { max-width: min(39vw, 480px); }
+}
+@media (min-width: 1600px) and (min-aspect-ratio: 2/1) {
   .hero-art-image { transform: translateX(80px); }
 }
 @media (max-width: 1099px) {
@@ -68,6 +73,17 @@ button { cursor: pointer; }
   .headline-line { display: inline; }
   .hero-art { position: relative; inset: auto; width: 100%; height: clamp(220px, 46vw, 480px); }
   .hero-art-image { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: center 46%; }
+}
+/* The copy and artwork share the first tablet screen. Let the text grow at higher zoom. */
+@media (min-width: 768px) and (max-width: 1099px) {
+  .hero-shell { min-height: auto; }
+  .hero-content { height: auto; padding-block: clamp(32px, 5svh, 64px); }
+  .hero-title { font-size: clamp(3rem, min(8vw, 7.5svh), 4.5rem); text-wrap: balance; }
+  .hero-copy > .hero-rule { margin-top: 24px; }
+  .hero-copy > p.hero-reveal { max-width: 55ch; margin-top: 16px; }
+  .hero-copy > div.hero-reveal:last-child { margin-top: 24px; }
+  .hero-art { height: clamp(36vw, 48svh, 67vw); }
+  .hero-art-image { object-position: center 49%; -webkit-mask-image: none; mask-image: none; }
 }
 @media (max-width: 767px) {
   .hero-shell { min-height: auto; }

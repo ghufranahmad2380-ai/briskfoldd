@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import styles from "./Contact.module.css";
 import { emailAddress, whatsappContactUrl } from "./contactDetails";
 const web3FormsKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY?.trim() ?? "";
@@ -50,6 +50,8 @@ function whatsappEnquiryUrl(values: Values) {
 }
 
 export default function Contact() {
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
   const [values, setValues] = useState<Values>(emptyValues);
   const [errors, setErrors] = useState<FormErrors>({});
   const [status, setStatus] = useState<Status>("idle");
@@ -130,8 +132,9 @@ export default function Contact() {
             </div>
           </div>
 
-          <form className={styles.form} onSubmit={handleSubmit} noValidate>
-            <fieldset disabled={status === "sending" || status === "success"}>
+          <form className={styles.form} method="post" onSubmit={handleSubmit} noValidate>
+            <noscript>Use the email or WhatsApp link to get in touch when JavaScript is off.</noscript>
+            <fieldset disabled={!ready || status === "sending" || status === "success"}>
               <legend className={styles.formTitle}>Project enquiry</legend>
               <div className={styles.fields}>
                 <div className={styles.field}>
@@ -170,7 +173,7 @@ export default function Contact() {
               </div>
               <div className={styles.honeypot} aria-hidden="true"><label htmlFor="contact-botcheck">Leave this blank</label><input id="contact-botcheck" name="botcheck" type="checkbox" tabIndex={-1} checked={botcheck} onChange={(event) => setBotcheck(event.target.checked)} /></div>
               <button className={styles.submit} type="submit">{status === "sending" ? "Sending…" : status === "success" ? "Email sent" : "Send enquiry"}</button>
-              <p className={styles.privacy}>Your details are used only to reply. Email is delivered by Web3Forms; WhatsApp is optional.</p>
+              <p className={styles.privacy}>Your details are used only to reply. Web3Forms delivers your email. WhatsApp is optional.</p>
             </fieldset>
 
             {!web3FormsKey && status === "idle" && <p className={styles.notice} role="status">Email sending is not configured yet. You can still contact us by WhatsApp or email.</p>}

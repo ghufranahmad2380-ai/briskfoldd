@@ -8,9 +8,11 @@ import Image, { getImageProps } from "next/image";
 gsap.registerPlugin(useGSAP);
 
 const links = [
-  { label: "Services", href: "#services" },
   { label: "Work", href: "#work" },
+  { label: "Services", href: "#services" },
   { label: "Process", href: "#process" },
+  { label: "About", href: "#about" },
+  { label: "FAQ", href: "#faq" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -62,21 +64,22 @@ export default function Hero() {
 
   return (
     <div id="top" ref={root} className="hero-shell relative isolate min-h-svh overflow-hidden bg-paper text-deep">
+      <link rel="preload" as="image" media="(max-width: 1099px)" imageSrcSet={mobileImageProps.srcSet} imageSizes="100vw" fetchPriority="high" />
       <a className="skip-link" href="#hero-title">Skip to main content</a>
 
       <header className="site-header mx-auto flex h-20 w-full max-w-[1180px] flex-none items-center justify-between px-6 sm:px-10 xl:px-0">
-        <a href="#top" className="wordmark font-display text-[1.85rem] leading-none tracking-[-0.055em] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-gold">Briskfold</a>
+        <a href="#top" className="wordmark font-display text-[1.85rem] leading-none tracking-[-0.055em] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-deep">Briskfold</a>
         <nav aria-label="Main navigation" className="desktop-nav items-center gap-9">
-          {links.map((link) => <a key={link.label} href={link.href} className="nav-link text-[0.875rem] font-bold tracking-[0.01em] text-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-6 focus-visible:outline-gold">{link.label}</a>)}
+          {links.map((link) => <a key={link.label} href={link.href} className="nav-link text-[0.875rem] font-bold tracking-[0.01em] text-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-6 focus-visible:outline-deep">{link.label}</a>)}
         </nav>
-        <button ref={menuButton} type="button" className="menu-toggle relative z-30 flex h-11 w-11 flex-col items-center justify-center gap-[6px] border border-gold/50" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="mobile-menu" onClick={() => setMenuOpen((open) => !open)}>
+        <button ref={menuButton} type="button" className="menu-toggle relative z-30 flex h-11 w-11 flex-col items-center justify-center gap-[6px] border border-teal" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="mobile-menu" onClick={() => setMenuOpen((open) => !open)}>
           <span className={`h-px w-5 bg-deep transition-transform ${menuOpen ? "translate-y-[3.5px] rotate-45" : ""}`} />
           <span className={`h-px w-5 bg-deep transition-transform ${menuOpen ? "-translate-y-[3.5px] -rotate-45" : ""}`} />
         </button>
       </header>
       <nav id="mobile-menu" aria-label="Mobile navigation" className={`mobile-menu relative z-20 w-full border-b border-gold/25 bg-paper px-6 pb-9 pt-6 ${menuOpen ? "block" : "hidden"}`}>
         <div className="mx-auto flex max-w-[1180px] flex-col gap-6">
-          {links.map((link) => <a key={link.label} href={link.href} onClick={() => setMenuOpen(false)} className="w-fit font-display text-3xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-5 focus-visible:outline-gold">{link.label}</a>)}
+          {links.map((link) => <a key={link.label} href={link.href} onClick={() => setMenuOpen(false)} className="w-fit font-display text-3xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-5 focus-visible:outline-deep">{link.label}</a>)}
         </div>
       </nav>
 
@@ -92,14 +95,14 @@ export default function Hero() {
           <p className="hero-reveal mt-6 max-w-[480px] text-[1.125rem] leading-[1.6] text-deep">Briskfold is an independent digital studio designing websites, web applications and tools for growing businesses.</p>
           <div className="hero-reveal mt-8 flex flex-wrap items-center gap-x-9 gap-y-5 sm:mt-10">
             <a href="#contact" className="primary-button relative inline-flex min-h-12 items-center justify-center border border-deep bg-deep px-7 text-[1rem] font-bold text-ivory focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-5 focus-visible:outline-deep">Start a project</a>
-            <a href="#work" className="secondary-link inline-flex min-h-12 items-center text-[1rem] font-bold text-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-6 focus-visible:outline-gold">See our work <span aria-hidden="true" className="ml-2 text-deep">↓</span></a>
+            <a href="#work" className="secondary-link inline-flex min-h-12 items-center text-[1rem] font-bold text-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-6 focus-visible:outline-deep">See our work <span aria-hidden="true" className="ml-2 text-deep">↓</span></a>
           </div>
         </div>
       </section>
       <div className="hero-art pointer-events-none" aria-hidden="true">
         <picture>
-          <source media="(max-width: 767px)" srcSet={mobileImageProps.srcSet} sizes="100vw" />
-          <Image src="/hero-background.png" alt="" width={1672} height={941} sizes="(max-width: 1099px) 100vw, (max-width: 1600px) 82vw, 76vw" preload fetchPriority="high" className="hero-art-image" />
+          <source media="(max-width: 1099px)" srcSet={mobileImageProps.srcSet} sizes="100vw" />
+          <Image src="/hero-background.png" alt="" width={1672} height={941} sizes="(max-width: 1099px) 100vw, (max-width: 1600px) 82vw, 76vw" loading="eager" fetchPriority="high" className="hero-art-image" />
         </picture>
       </div>
     </div>

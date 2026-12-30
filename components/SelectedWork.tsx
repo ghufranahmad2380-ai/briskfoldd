@@ -4,47 +4,9 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import dynamic from "next/dynamic";
 import styles from "./SelectedWork.module.css";
+import { projects } from "./projects";
 
 const EnquiryDemo = dynamic(() => import("./EnquiryDemo"), { loading: () => <p>Opening the demo…</p> });
-
-const projects = [
-  {
-    name: "Tasty Broasted",
-    classification: "Commissioned client project",
-    type: "Website design and development · Complete",
-    url: "https://tastybroasted.vercel.app",
-    description: "Customers can browse Tasty Broasted's menu by category and choose how to order. We placed phone and HungerStation links alongside the menu so visitors can move from choosing a dish to placing an order. A location link also helps those planning to visit.",
-    decision: "A category-led menu keeps the food easy to scan.",
-    solution: "Phone, HungerStation and location links provide clear next steps.",
-    image: "tasty-broasted",
-    phoneSide: "left",
-    action: "Visit website",
-  },
-  {
-    name: "LYLIA Café",
-    classification: "Independent concept",
-    type: "Website design and development · Complete",
-    url: "https://lyliacafe.vercel.app",
-    description: "A calm café website that presents featured coffees and desserts, the menu, billiards lounge and directions without rushing the visitor.",
-    decision: "Quiet spacing gives the food and café atmosphere room to lead.",
-    solution: "Menu prices, lounge rates and a map make practical details easy to find.",
-    image: "lylia",
-    phoneSide: "right",
-    action: "View concept",
-  },
-  {
-    name: "Lahori Desi Restaurant",
-    classification: "Independent concept",
-    type: "Website design and development · Complete",
-    url: "https://matam-lahori.vercel.app",
-    description: "An expressive introduction to traditional Lahori food, with signature dishes and the restaurant's story brought to the front.",
-    decision: "Dish imagery and clear categories carry the food's character.",
-    solution: "Visitors can browse anda chana, paya, tawa specialties and naan.",
-    image: "matam-lahori",
-    phoneSide: "left",
-    action: "View concept",
-  },
-] as const;
 
 export default function SelectedWork() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -82,7 +44,7 @@ export default function SelectedWork() {
       <div className={styles.inner}>
         <div className={styles.heading}>
           <h2 id="work-title">Selected work</h2>
-          <p>Websites with a clear purpose, and a small tool you can try for yourself.</p>
+          <p>Browse the websites, try a working tool or see how we designed Briskfold.</p>
         </div>
         <div className={styles.projects}>
           {projects.map((project, index) => <Fragment key={project.image}>
@@ -104,7 +66,12 @@ export default function SelectedWork() {
                   <div><dt>Design decision</dt><dd>{project.decision}</dd></div>
                   <div><dt>Functional solution</dt><dd>{project.solution}</dd></div>
                 </dl>
-                <a className={styles.visit} href={project.url} target="_blank" rel="noopener noreferrer">{project.action} <span aria-hidden="true">↗</span></a>
+                <div className={styles.actions}>
+                  <a className={styles.visit} href={`/work/${project.image}`}>Read the case study<span className="sr-only"> for {project.name}</span></a>
+                  <a className={styles.visit} href={project.url} target="_blank" rel="noopener noreferrer">{project.action}<span className="sr-only"> for {project.name} (opens in a new tab)</span>
+                    <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M3 13 13 3M4 3h9v9" /></svg>
+                  </a>
+                </div>
               </div>
             </article>
             {index === 0 && <article className={styles.demoTeaser} aria-labelledby="demo-title">
@@ -116,15 +83,21 @@ export default function SelectedWork() {
               <div className={styles.demoCopy}>
                 <p className={styles.classification}>Interactive concept · Sample data</p>
                 <h3 id="demo-title">Enquiry Tracker</h3>
-                <p className={styles.description}>A focused business tool for seeing what came in, what needs a reply and what has been completed. Open the demo to filter fictional enquiries and change their status.</p>
-                <button ref={demoButtonRef} type="button" className={styles.demoButton} aria-expanded={demoOpen} aria-controls={demoOpen ? "enquiry-demo" : undefined} onClick={() => demoOpen ? closeDemo() : setDemoOpen(true)}>{demoOpen ? "Close the demo" : "Try the demo"} <span aria-hidden="true">{demoOpen ? "×" : "→"}</span></button>
+                <p className={styles.description}>Which enquiries still need a reply? Try moving a request from New to Follow-up and watch the list and totals change.</p>
+                <div className={styles.actions}>
+                  <button ref={demoButtonRef} type="button" className={styles.demoButton} aria-expanded={demoOpen} aria-controls={demoOpen ? "enquiry-demo" : undefined} onClick={() => demoOpen ? closeDemo() : setDemoOpen(true)}>{demoOpen ? "Close the demo" : "Try the demo"} <span aria-hidden="true">{demoOpen ? "×" : "→"}</span></button>
+                  <a className={styles.visit} href="/work/enquiry-tracker">Open full tracker<span className="sr-only"> demo</span></a>
+                </div>
                 <noscript><p>The interactive demo needs JavaScript.</p></noscript>
               </div>
               {demoOpen && <EnquiryDemo onClose={closeDemo} />}
             </article>}
           </Fragment>)}
         </div>
-        <a className={styles.enquiry} href="#contact">Discuss a similar project <span aria-hidden="true">→</span></a>
+        <div className={styles.moreWork}>
+          <a className={styles.enquiry} href="/work/briskfold">How we designed Briskfold <span aria-hidden="true">→</span></a>
+          <a className={styles.enquiry} href="#contact">Discuss a similar project <span aria-hidden="true">→</span></a>
+        </div>
       </div>
     </section>
   );

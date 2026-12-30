@@ -20,11 +20,11 @@ const actionForStatus: Record<Status, string> = {
   Completed: "No next action",
 };
 
-export default function EnquiryDemo({ onClose }: { onClose: () => void }) {
+export default function EnquiryDemo({ onClose }: { onClose?: () => void }) {
   const [enquiries, setEnquiries] = useState<Enquiry[]>(initialEnquiries);
   const [filter, setFilter] = useState<Filter>("All");
   const panelRef = useRef<HTMLDivElement>(null);
-  useEffect(() => { panelRef.current?.focus(); }, []);
+  useEffect(() => { if (onClose) panelRef.current?.focus(); }, []);
 
   const counts: Record<Filter, number> = {
     All: enquiries.length,
@@ -44,10 +44,10 @@ export default function EnquiryDemo({ onClose }: { onClose: () => void }) {
   }
 
   return (
-    <div id="enquiry-demo" ref={panelRef} tabIndex={-1} className={styles.panel} role="region" aria-label="Enquiry Tracker interactive demo" onKeyDown={(event) => { if (event.key === "Escape") onClose(); }}>
+    <div id="enquiry-demo" ref={panelRef} tabIndex={-1} className={styles.panel} role="region" aria-label="Enquiry Tracker interactive demo" onKeyDown={(event) => { if (event.key === "Escape") onClose?.(); }}>
       <div className={styles.topbar}>
         <span>Enquiry Tracker <span className={styles.sample}>Sample data</span></span>
-        <button type="button" className={styles.close} onClick={onClose} aria-label="Close Enquiry Tracker demo">Close <span aria-hidden="true">×</span></button>
+        {onClose && <button type="button" className={styles.close} onClick={onClose} aria-label="Close Enquiry Tracker demo">Close <span aria-hidden="true">×</span></button>}
       </div>
       <div className={styles.intro}>
         <div><h4>Keep the next step in view.</h4><p>Change a status to see the list and counts respond. Everything resets when you leave.</p></div>
