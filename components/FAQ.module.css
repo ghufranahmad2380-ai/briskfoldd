@@ -1,0 +1,39 @@
+.section {
+  padding: clamp(76px, 9vw, 136px) 24px clamp(96px, 11vw, 152px);
+  background: #0f1c38;
+  color: #f2eee6;
+}
+
+.inner { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(48px, 6vw, 100px); width: 100%; max-width: 1180px; margin: 0 auto; }
+.headingArea { position: sticky; top: 80px; align-self: start; }
+.headingArea h2 { max-width: 9ch; margin: 0; font-family: var(--font-display); font-size: clamp(3.5rem, 5.4vw, 5.8rem); font-weight: 400; letter-spacing: -.035em; line-height: 1.02; text-wrap: balance; }
+.groups { min-width: 0; }
+.group + .group { margin-top: 64px; }
+.groupHeading { margin: 0 0 20px; font-family: var(--font-display); font-size: clamp(1.9rem, 2.8vw, 2.8rem); font-weight: 400; line-height: 1.1; }
+.groupHeading::after { display: block; width: 32px; height: 2px; margin-top: 16px; background: #fa932c; content: ""; }
+.item { border-top: 1px solid rgba(242, 238, 230, .28); }
+.item:last-child { border-bottom: 1px solid rgba(242, 238, 230, .28); }
+.item h4 { margin: 0; }
+.item button { display: flex; width: 100%; min-height: 70px; align-items: center; justify-content: space-between; gap: 24px; padding: 17px 0; border: 0; background: transparent; color: inherit; font-family: var(--font-sans); font-size: 1.04rem; font-weight: 700; line-height: 1.45; text-align: left; }
+.item button:focus-visible { outline: 2px solid #fa932c; outline-offset: 4px; }
+.icon { flex: none; width: 28px; color: #fa932c; font-size: 1.7rem; font-weight: 400; line-height: 1; text-align: center; }
+.answer { display: grid; grid-template-rows: 1fr; opacity: 1; transition: grid-template-rows .35s ease, opacity .25s ease; }
+.answerInner { min-height: 0; overflow: hidden; }
+.answer p { max-width: 57ch; margin: 0; padding: 0 46px 24px 0; font-size: .98rem; line-height: 1.7; }
+.enhanced .item:not(.open) .answer { grid-template-rows: 0fr; opacity: 0; }
+
+@media (max-width: 767px) {
+  .section { padding: 76px 24px 96px; }
+  .inner { display: block; }
+  .headingArea { position: static; }
+  .headingArea h2 { max-width: 11ch; font-size: clamp(3.25rem, 12vw, 4.5rem); }
+  .groups { margin-top: 56px; }
+  .group + .group { margin-top: 52px; }
+  .groupHeading { font-size: clamp(1.9rem, 8vw, 2.4rem); }
+  .item button { min-height: 64px; gap: 16px; padding: 16px 0; font-size: 1rem; }
+  .answer p { max-width: 39ch; padding-right: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .answer { transition: none; }
+}
