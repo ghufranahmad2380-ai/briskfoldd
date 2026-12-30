@@ -1,6 +1,6 @@
 # Briskfold refinement — implementation report
 
-The refinement is complete locally. Nothing in this working tree has been committed, pushed, or deployed.
+The refinement is complete and has been committed and pushed to `origin/main`. Cloudflare deployment status has not been verified.
 
 ## Phase completion
 
@@ -109,7 +109,7 @@ The hero assets remain byte-for-byte identical. Baseline and final SHA-256 hashe
 - `public/hero-background.png`: `28d70e98cedaa25b2f00d24638afb0cab3210605c7f3650b6f623d3eda308210`
 - `public/hero-mobile.png`: `3388cac36a41d5ce38949fbbfdfd6e80d7c0207f9014e12030abd4c867c4633b`
 
-The existing hero image positioning and optimization tests still pass. `package.json`, `package-lock.json`, `next.config.ts`, `.env.production`, the package name `www`, and deployment configuration were not changed. The local Next.js production build passes; Cloudflare's OpenNext runtime and Vercel behavior have not been retested because this work has not been deployed. No environment value is printed here. No live test enquiry was sent.
+The existing hero image positioning and optimization tests still pass. `package.json`, `package-lock.json`, `next.config.ts`, `.env.production`, the package name `www`, and deployment configuration were not changed. The local Next.js production build passes; Cloudflare's OpenNext runtime and Vercel behavior have not been retested after the push. No environment value is printed here. No live test enquiry was sent.
 
 For a local production preview from the repository root:
 
@@ -119,4 +119,4 @@ npm run build
 npm run start
 ```
 
-Open `http://localhost:3000`. The current working tree remains uncommitted, unpushed and undeployed pending explicit approval.
+Open `http://localhost:3000`. The refinement has been pushed to `origin/main`; no post-push deployment check has been completed.
